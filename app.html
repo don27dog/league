@@ -73,6 +73,7 @@ input,select{font:500 .95rem var(--body);color:var(--ink);background:var(--field
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--lane);outline-offset:1px}
 input.g{width:3.6em;text-align:center;padding:6px 2px;font-variant-numeric:tabular-nums}
 input.g.bad{border-color:var(--pin)}
+input.g.blg{border-style:dashed;border-color:var(--maple)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--lane)}
 .btn{font:600 .9rem var(--body);border-radius:8px;padding:9px 16px;border:1px solid var(--lane);background:var(--lane);color:var(--lane-ink);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--lane)}
@@ -246,12 +247,16 @@ const isVac=(p,w,gm)=>{ if(!isVacSlot(p,w)) return false; const g=gm||(weeks&&we
 // establishing averages: once a bowler has 3 games, the average of those games sets the handicap,
 // including for the week the 3rd game is bowled. Until then the starting average (if any) is used.
 const EST_GAMES=3;
-function estAvg(pr,thisG){ const n=pr?.games||0, pins=pr?.pins||0, start=pr?.startAvg||0;
+// a new bowler whose first games include a late arrival (blind frames) establishes after 2 full games instead of 3
+const needOf=pr=>(pr&&pr.need)||EST_GAMES;
+function blFor(gm,pid,w){ for(const t of config.teams) for(const p of t.players){ if(isVac(p,w,gm)) continue; const e=gm[p.id]; if(!e||e.abs||!Array.isArray(e.bl)||!e.bl.some(Boolean)) continue;
+  if(((e.sub&&config.subs.some(x=>x.id===e.sub))?e.sub:p.id)===pid) return true; } return false; }
+function estAvg(pr,thisG){ const n=pr?.games||0, pins=pr?.pins||0, start=pr?.startAvg||0, EST_GAMES=needOf(pr);
   if(n>=EST_GAMES){ const a=Math.floor(pins/n); return {avg:a,hcp:hcpFor(a)}; }
   const k=thisG.length; if(n+k>=EST_GAMES){ const a=Math.floor((pins+thisG.reduce((x,v)=>x+v,0))/(n+k)); return {avg:a,hcp:hcpFor(a),est:true}; }
   const a=start||(n?Math.floor(pins/n):0); return {avg:a,hcp:a?hcpFor(a):0,pending:!start}; }
 function weekGamesFor(gm,pid,w){ const out=[]; for(const t of config.teams) for(const p of t.players){ if(isVac(p,w,gm)) continue; const e=gm[p.id]; if(!e||e.abs) continue;
-  if(((e.sub&&config.subs.some(x=>x.id===e.sub))?e.sub:p.id)!==pid) continue; for(const v of (e.g||[])) if(v!=null&&v!=="") out.push(Number(v)); } return out; }
+  if(((e.sub&&config.subs.some(x=>x.id===e.sub))?e.sub:p.id)!==pid) continue; (e.g||[]).forEach((v,i)=>{ if(v!=null&&v!==""&&!(e.bl&&e.bl[i])) out.push(Number(v)); }); } return out; }
 const slotById=id=>{ for(const t of config.teams) for(const p of t.players) if(p.id===id) return p; return null; };
 
 let db=null, canWrite=false, config=null, weeks={}, tab="standings", loaded={config:false,weeks:false};
@@ -314,14 +319,15 @@ function compute(){
   for(const w of nums){
     const wk=weeks[w]; if(!wk) continue;
     const entering={};
-    for(const pid in players) entering[pid]=estAvg(players[pid],weekGamesFor(wk.games||{},pid,w));
+    for(const pid in players){ const pr=players[pid]; if(pr.games<EST_GAMES&&blFor(wk.games||{},pid,w)) pr.need=2; entering[pid]=estAvg(pr,weekGamesFor(wk.games||{},pid,w)); }
     const W={sg:[],ss:[],hg:[],hs:[],tsg:[],tss:[],thg:[],ths:[],poa:[]}; weekly[w]=W; results[w]=[];
     const line=(pid)=>{ const sp=slotOf[pid];
-      if(sp&&isVac(sp,w,wk.games||{})){ const V=VAC(); return {pid,bowler:pid,abs:false,vac:true,gs:Array(G).fill(V.score),avg:0,hcp:V.hcp}; }
+      if(sp&&isVac(sp,w,wk.games||{})){ const V=VAC(); return {pid,bowler:pid,abs:false,vac:true,gs:Array(G).fill(V.score),avg:0,hcp:V.hcp,bl:[]}; }
       const e=(wk.games||{})[pid]||{};
       const bowler=(!e.abs&&e.sub&&players[e.sub])?e.sub:pid; const en=entering[bowler];
       const gs=[]; for(let g=0;g<G;g++){let v=e.abs?Math.max(0,en.avg-config.absentPenalty):(e.g||[])[g]; gs.push(v===""||v==null?null:Number(v));}
-      return {pid,bowler,abs:!!e.abs,gs,avg:en.avg,hcp:en.hcp};};
+      // bl: games that include blind frames (a late arrival) count for the team only
+      return {pid,bowler,abs:!!e.abs,gs,avg:en.avg,hcp:en.hcp,bl:(!e.abs&&Array.isArray(e.bl))?e.bl:[]};};
     for(const m of (wk.matchups||[])){
       if(!teams[m.a]||!teams[m.b]) continue;
       const side=tid=>{const ls=config.teams.find(t=>t.id===tid).players.map(p=>line(p.id));
@@ -347,22 +353,22 @@ function compute(){
     }
     // personal stats: only real (non-absent) games
     for(const tm of config.teams) for(const slot of tm.players){
-      const l=line(slot.id); if(l.abs||l.vac) continue; const real=l.gs.filter(v=>v!=null); if(!real.length) continue;
+      const l=line(slot.id); if(l.abs||l.vac) continue; const own=l.gs.map((v,g)=>l.bl[g]?null:v), real=own.filter(v=>v!=null); if(!real.length) continue;
       const p=players[l.bowler], tag={pid:l.bowler,name:p.name,team:p.isSub?`Sub for ${tm.name}`:p.team,week:w};
       real.forEach(v=>{W.sg.push({...tag,v}); W.hg.push({...tag,v:v+l.hcp}); p.hg=Math.max(p.hg,v);});
       if(real.length===G){const s=real.reduce((a,b)=>a+b,0); W.ss.push({...tag,v:s}); W.hs.push({...tag,v:s+l.hcp*G}); p.hs=Math.max(p.hs,s);}
       p.pins+=real.reduce((a,b)=>a+b,0); p.games+=real.length;
-      p.hist.push({week:w,gs:l.gs.slice(),avg:l.avg,hcp:l.hcp,team:tm.name,teamId:tm.id,sub:p.isSub});
+      p.hist.push({week:w,gs:own,avg:l.avg,hcp:l.hcp,team:tm.name,teamId:tm.id,sub:p.isSub});
       if(l.avg>0) W.poa.push({...tag,v:real.reduce((a,b)=>a+b,0)-l.avg*real.length});
       const fr=((wk.games||{})[slot.id]||{}).fr;
-      if(Array.isArray(fr)) l.gs.forEach((v,g)=>{ if(v==null) return; const x=frameStats(fr[g]); if(!x) return;
+      if(Array.isArray(fr)) own.forEach((v,g)=>{ if(v==null) return; const x=frameStats(fr[g]); if(!x) return;
         const f=p.fs||(p.fs={games:0,strikes:0,sChances:0,spares:0,spChances:0,turkeys:0,best:0});
         f.games++; ["strikes","sChances","spares","spChances","turkeys"].forEach(k=>f[k]+=x[k]); f.best=Math.max(f.best,x.best); });
     }
     for(const k in W){W[k].sort((a,b)=>b.v-a.v); season[k].push(...W[k]);}
   }
   for(const k in season) season[k].sort((a,b)=>b.v-a.v||a.week-b.week);
-  for(const pid in players){const p=players[pid]; p.avg=p.games>=EST_GAMES?Math.floor(p.pins/p.games):(p.startAvg||(p.games?Math.floor(p.pins/p.games):0)); p.hcp=p.avg?hcpFor(p.avg):0; p.est=p.games<EST_GAMES;}
+  for(const pid in players){const p=players[pid]; const nd=needOf(p); p.avg=p.games>=nd?Math.floor(p.pins/p.games):(p.startAvg||(p.games?Math.floor(p.pins/p.games):0)); p.hcp=p.avg?hcpFor(p.avg):0; p.est=p.games<nd;}
   return {players,teams,weekly,season,results,weeksBowled:nums.filter(w=>(results[w]||[]).some(r=>r.any))};
 }
 
@@ -528,7 +534,7 @@ function renderEntry(S){
     ${t.players.map(p=>{ if(isVac(p,entryWeek,draft.games)){ const V=VAC(); return `<tr class="abs"><td class="l">${config.subs.length&&canWrite?`<select data-sub="${p.id}" aria-label="Sub for the vacant spot" style="max-width:11em"><option value="" selected>Vacant</option>${config.subs.map(s=>`<option value="${s.id}">Sub: ${esc(s.name)}</option>`).join("")}</select>`:"<b>Vacant</b>"}${p.vacant?"":` <span class="pill">${esc(p.name)} starts wk ${p.startWeek}</span>`}</td><td class="absc"></td><td>—</td><td>${V.hcp}</td>${[...Array(G)].map(()=>`<td>${V.score}</td>`).join("")}<td class="num-strong" id="ser_${p.id}"></td></tr>`; }
       const e=draft.games[p.id]||{}; const bw=(!e.abs&&e.sub&&S2[e.sub])?e.sub:p.id; const en=S2[bw];
       return `<tr data-p="${p.id}" class="${e.abs?"abs":""}"><td class="l">${nameCell(p,e,dis)}</td><td class="absc"><input type="checkbox" id="abs_${p.id}" data-abs="${p.id}" ${e.abs?"checked":""} ${dis} aria-label="${esc(p.name)} absent"></td><td id="av_${p.id}">${en.avg||"—"}</td><td id="hc_${p.id}">${en.avg?en.hcp:"—"}</td>
-      ${[...Array(G)].map((_,g)=>`<td><input class="g" id="g_${p.id}_${g}" inputmode="numeric" maxlength="3" data-p="${p.id}" data-g="${g}" value="${e.abs?"":esc((e.g||[])[g]??"")}" ${e.abs?"disabled":""} ${dis} aria-label="${esc(p.name)} game ${g+1}"></td>`).join("")}
+      ${[...Array(G)].map((_,g)=>`<td><input class="g${!e.abs&&e.bl&&e.bl[g]?" blg":""}" id="g_${p.id}_${g}" inputmode="numeric" maxlength="3" data-p="${p.id}" data-g="${g}" value="${e.abs?"":esc((e.g||[])[g]??"")}" ${e.abs?"disabled":""} ${dis} aria-label="${esc(p.name)} game ${g+1}${!e.abs&&e.bl&&e.bl[g]?", includes blind frames":""}"${!e.abs&&e.bl&&e.bl[g]?` title="Arrived late: includes blind frames. Counts for the team, not for their average or highs."`:""}></td>`).join("")}
       <td class="num-strong" id="ser_${p.id}"></td></tr>`;}).join("")}
     <tr class="tot"><td class="l">Scratch + Hdcp</td><td class="absc"></td><td></td><td></td>${[...Array(G)].map((_,g)=>`<td id="tt_${mi}_${k}_${g}"></td>`).join("")}<td id="tt_${mi}_${k}_s"></td></tr>
     </tbody></table></div>`;};
@@ -617,7 +623,7 @@ function entering(w,gm){
   // average/handicap for week w: games from earlier weeks, plus this week's games for a bowler still establishing (fewer than 3 games)
   const keep=weeks, before={}; for(const k in keep) if(Number(k)<w) before[k]=keep[k];
   weeks=before; const S=compute(); weeks=keep;
-  const g=gm||(weeks[w]&&weeks[w].games)||{}; const out={}; for(const pid in S.players) out[pid]=estAvg(S.players[pid],weekGamesFor(g,pid,w)); return out;
+  const g=gm||(weeks[w]&&weeks[w].games)||{}; const out={}; for(const pid in S.players){ const pr=S.players[pid]; out[pid]=estAvg(pr.games<EST_GAMES&&blFor(g,pid,w)?{...pr,need:2}:pr,weekGamesFor(g,pid,w)); } return out;
 }
 function updateTotals(){
   const G=config.gamesPerWeek, en=entering(entryWeek,draft.games);
@@ -670,7 +676,7 @@ function subsCard(dis){
   </tbody></table></div>`:`<p class="muted small">No subs yet. Add one to let them bowl for any team.</p>`}</div>`;
 }
 // games a roster bowler has actually bowled (not as absent or replaced by a sub), whatever the spot's vacant setting
-function rawGames(pid){ let n=0; for(const w in weeks){ const e=((weeks[w]||{}).games||{})[pid]; if(!e||e.abs||e.sub) continue; for(const v of (e.g||[])) if(v!=null&&v!=="") n++; } return n; }
+function rawGames(pid){ let n=0; for(const w in weeks){ const e=((weeks[w]||{}).games||{})[pid]; if(!e||e.abs||e.sub) continue; (e.g||[]).forEach((v,i)=>{ if(v!=null&&v!==""&&!(e.bl&&e.bl[i])) n++; }); } return n; }
 function vacWarn(cb,pid,n){
   document.querySelectorAll("tr.vacwarn").forEach(r=>r.remove());
   const tr=cb.closest("tr"), nm=($("#pn_"+pid)?.value||"This bowler").trim(), cols=tr.children.length;
@@ -1413,7 +1419,7 @@ async function saveWeek(){
   // connected to the server: send only the bowlers changed here, so scores the phones sent meanwhile are kept
   if(srvOn()){
     const set={}; for(const pid of (draft._p||[])){ const e=draft.games[pid];
-      set[pid]=(e&&(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)))?{abs:!!e.abs,sub:(!e.abs&&e.sub)||null,g:(e.g||[]).map(v=>v===""||v==null?null:Number(v))}:null; }
+      set[pid]=(e&&(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)))?{abs:!!e.abs,sub:(!e.abs&&e.sub)||null,g:(e.g||[]).map(v=>v===""||v==null?null:Number(v)),...(!e.abs&&Array.isArray(e.bl)?{bl:e.bl}:{})}:null; }
     const isNew=!weeks[entryWeek], body={set};
     if(draft._date||isNew) body.date=draft.date||"";
     if(draft._match||isNew) body.matchups=draft.matchups;
@@ -1423,7 +1429,7 @@ async function saveWeek(){
     catch(e){ toast(/404|405/.test(String(e.message))?"The league server needs the latest Worker code before saving here. See the setup guide.":"Couldn't save the week. Check the connection and try again."); }
     return;
   }
-  const games={}; for(const pid in draft.games){const e=draft.games[pid]; if(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)) games[pid]={abs:!!e.abs,sub:(!e.abs&&e.sub)||null,g:(e.g||[]).map(v=>v===""||v==null?null:Number(v))};}
+  const games={}; for(const pid in draft.games){const e=draft.games[pid]; if(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)) games[pid]={abs:!!e.abs,sub:(!e.abs&&e.sub)||null,g:(e.g||[]).map(v=>v===""||v==null?null:Number(v)),...(!e.abs&&Array.isArray(e.bl)?{bl:e.bl}:{})};}
   const body={week:entryWeek,date:draft.date||"",matchups:draft.matchups,games,updatedAt:new Date().toISOString()};
   try{ await db.doc("weeks/w"+String(entryWeek).padStart(2,"0")).set(body); draftDirty=false; toast(`Week ${entryWeek} saved.`); }
   catch(e){ toast("Couldn't save the week. You may not have edit access, or the connection dropped. Try again."); }
