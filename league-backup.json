@@ -1,7 +1,7 @@
 {
  "app": "League Secretary",
  "format": 1,
- "exportedAt": "2026-12-10T03:27:25.374Z",
+ "exportedAt": "2026-12-10T04:29:18.626Z",
  "config": {
   "name": "Fishers Island Winter Bowling League",
   "season": "2026-2027",
@@ -7631,7 +7631,7 @@
      ]
     },
     "t3p3": {
-     "abs": false,
+     "abs": true,
      "sub": null,
      "g": [
       92,
@@ -7791,7 +7791,7 @@
      ]
     }
    },
-   "updatedAt": "2026-12-10T01:45:04.495Z"
+   "updatedAt": "2026-12-10T04:28:35.043Z"
   }
  ]
 }
