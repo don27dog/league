@@ -90,17 +90,6 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--lane)}
 tr.tot td{font-weight:700;background:var(--soft)}
 tr.abs td{color:var(--muted)}
 td.mv{white-space:nowrap}
-.grid2.entrygrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
-.match .entrygrid .tbl th,.match .entrygrid .tbl td{padding:6px 5px}
-.match .entrygrid .tbl th:first-child,.match .entrygrid .tbl td:first-child{padding-left:10px}
-.entrygrid .absc{text-align:center;width:2.6em}
-.entrygrid input.g{width:3.2em}
-.match .entrygrid .tbl td:first-child{white-space:normal;min-width:6.5em}
-@media (max-width:760px){.match.card{padding:10px}.match .entrygrid .tbl th,.match .entrygrid .tbl td{padding:5px 3px;font-size:.86rem}.match .entrygrid .tbl th{font-size:.62rem;letter-spacing:.02em}
- .match .entrygrid .tbl th:first-child,.match .entrygrid .tbl td:first-child{padding-left:6px}.entrygrid input.g{width:2.7em;padding:5px 1px}.entrygrid select{max-width:8.5em!important;font-size:.85rem;padding:6px 3px}.entrygrid .absc{width:2em}}
-@media (max-width:480px){.match .entrygrid .tbl th:nth-child(3),.match .entrygrid .tbl td:nth-child(3){display:none}
- .match.card{padding:6px}.match .entrygrid .tbl th,.match .entrygrid .tbl td{padding:4px 2px}.match .entrygrid .tbl th:first-child,.match .entrygrid .tbl td:first-child{padding-left:4px;min-width:5em}
- .entrygrid select{max-width:6em!important;font-size:.8rem}.entrygrid input.g{width:2.4em;font-size:.85rem;padding:4px 0}.entrygrid .absc{width:1.6em}}
 input.pname{width:100%;min-width:14rem;font-size:1rem;padding:9px 10px}
 .grid2.teamgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,660px),1fr))}
 .teamgrid td:first-child{width:55%}
@@ -149,6 +138,62 @@ nav.tabs a:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}
 [id]{scroll-margin-top:12px}
 details summary{cursor:pointer}
 #ghStatus:empty{display:none}
+.lvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px}
+.lvHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:1.05rem}.lvHead span{color:var(--muted);font-size:.85rem}
+.lvCard td{text-align:right;vertical-align:top}.lvCard td:first-child,.lvCard th.l{text-align:left}
+.lvT td{font-weight:700;padding:6px 8px}.lvT td b{display:block;font-size:1.15rem}.lvT td small,.lvB td small{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
+.lvP b,.lvB .lvP{color:var(--muted)}.lvP small{color:var(--lane)!important}
+.lvW{background:color-mix(in srgb,var(--good) 16%,transparent)}.lvW b{color:var(--good)}
+.lvE{color:var(--muted)}.lvPts b{font-size:1.3rem}
+.lvRes{margin:8px 0 0;font-weight:800;color:var(--good);text-align:center}
+.lvDet{margin-top:8px}.lvDet summary{cursor:pointer;font-weight:700;font-size:.9rem}
+.lvTn{font-weight:700;background:var(--soft);text-align:left!important}
+.lvB td{font-size:.85rem;padding:3px 8px}
+.tchip{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tc);margin-right:7px;vertical-align:baseline;flex:none}
+.mv{font-size:.72rem;font-weight:700;margin-left:4px}.mv.up{color:var(--good)}.mv.dn{color:var(--pin)}.mv.eq{color:var(--muted)}
+.fd{display:inline-flex;width:18px;height:18px;border-radius:50%;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;color:#fff;margin-right:3px}
+.fd.W{background:var(--good)}.fd.L{background:var(--pin)}.fd.T{background:var(--muted)}
+.mOnly{display:none}
+.scards{gap:8px}
+.scard{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:10px;padding:10px 12px}
+.sc1{display:flex;align-items:center;gap:8px;font-size:1.05rem}.srank{font:800 1.3rem var(--display);color:var(--lane);min-width:1.2em}
+.spts{margin-left:auto;font:800 1.5rem var(--display)}.spts small{font-size:.9rem;color:var(--muted)}
+.sbar{height:6px;border-radius:3px;background:var(--soft);margin:8px 0 6px;overflow:hidden}.sbar span{display:block;height:100%;background:var(--tc)}
+.sc2{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}.sc3{font-size:.78rem;color:var(--muted);margin-top:4px}
+.mline{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:.9rem}
+.mline span:last-child{text-align:right}.mline .tchip{margin:0 6px}.mpts{font:800 1.2rem var(--display)}
+.gpts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.gp{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--tc,var(--line));color:var(--tc,var(--muted))}
+.botw{margin-top:14px}
+.blink{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+.blink:hover{color:var(--lane)}
+td.up{color:var(--good);font-weight:700}td.dn{color:var(--pin)}
+.hs .score small{display:block;font-size:.7rem;font-weight:600;color:var(--muted)}
+.bpover{position:fixed;inset:0;z-index:200;background:rgba(8,14,22,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow-y:auto}
+.bpover[hidden]{display:none}
+.bpbox{background:var(--bg);color:var(--ink);border-radius:14px;max-width:640px;width:100%;padding:18px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bpclose{position:absolute;top:8px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;cursor:pointer}
+.bphead{border-left:6px solid var(--tc);padding-left:12px;margin-bottom:12px}.bphead h2{margin:0;font-size:1.6rem}.bphead span{color:var(--muted)}
+.bstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.bst{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.bst span{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.bst b{font:800 1.35rem var(--display)}
+.bchart{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.bchart .ax{font-size:9px;fill:var(--muted)}.bchart .gl{stroke:var(--line);stroke-dasharray:3 3}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sw8{position:relative;cursor:pointer}.sw8 input{position:absolute;opacity:0;width:1px;height:1px}
+.sw8 span{display:block;width:26px;height:26px;border-radius:7px;background:var(--c);border:2px solid transparent}
+.sw8 input:checked+span{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}.sw8 input:focus-visible+span{outline:2px solid var(--maple);outline-offset:2px}
+#secBtn{font:600 .9rem var(--body);background:transparent;color:inherit;border:0;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer;opacity:.85;white-space:nowrap;margin-left:auto}
+#secBtn[aria-selected="true"]{background:var(--bg);color:var(--ink);opacity:1}
+.seclist{position:fixed;z-index:150;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px;display:grid;min-width:200px}
+.seclist[hidden]{display:none}
+.seclist button{font:600 .95rem var(--body);text-align:left;background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer}
+.seclist button:hover,.seclist button[aria-selected="true"]{background:var(--soft)}
+@media (max-width:640px){
+  .dOnly{display:none!important}.mOnly{display:block}.scards.mOnly{display:grid!important}
+  .hm{display:none}
+  #lgMeta{display:none}
+  nav.tabs{flex-wrap:wrap;overflow:visible}nav.tabs button,#secBtn{padding:8px 10px;font-size:.85rem}
+  .bpbox{padding:14px}.bphead h2{font-size:1.35rem}
+}
+@media print{.mOnly,.bpover,.seclist{display:none!important}.dOnly{display:block!important}}
 </style>
 </head><body>
 
@@ -158,14 +203,18 @@ details summary{cursor:pointer}
     <nav class="tabs" role="tablist" id="tabs">
       <button role="tab" data-tab="standings" aria-selected="true">Standings</button>
       <button role="tab" data-tab="results" aria-selected="false">Weekly Results</button>
-      <button role="tab" data-tab="scores" aria-selected="false">Enter Scores</button>
-      <button role="tab" data-tab="bowlers" aria-selected="false">Averages &amp; Handicaps</button>
+      <button role="tab" data-tab="live" aria-selected="false">Live</button>
+      <button role="tab" data-tab="bowlers" aria-selected="false">Averages</button>
       <button role="tab" data-tab="highs" aria-selected="false">High Scores</button>
+      <button id="secBtn" type="button" aria-haspopup="true" aria-expanded="false">Secretary ▾</button>
+    </nav>
+    <div class="seclist" id="secList" hidden role="menu">
+      <button role="tab" data-tab="scores" aria-selected="false">Enter Scores</button>
       <button role="tab" data-tab="teams" aria-selected="false">Teams</button>
       <button role="tab" data-tab="export" aria-selected="false">Print &amp; Export</button>
       <button role="tab" data-tab="web" aria-selected="false">Website</button>
       <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
-    </nav>
+    </div>
   </div>
 </header>
 <main><div class="wrap" id="view"><div class="empty">Loading league…</div></div></main>
@@ -179,7 +228,10 @@ const DEFAULTS = {name:"Bowling League", season:"2026-2027", teamsCount:8, playe
   hcpBasis:220, hcpPct:90, hcpMax:0, ptsPerGame:1, ptsSeries:1, absentPenalty:10, vacantScore:150, teams:[]};
 // vacant roster spots: scratch score + handicap = handicap basis, every game
 const VAC=()=>{ const sc=Math.min(config.vacantScore??150,config.hcpBasis); return {score:sc,hcp:Math.max(0,config.hcpBasis-sc)}; };
-const isVac=(p,w)=>!!p&&(!!p.vacant||(p.startWeek>1&&w<p.startWeek));
+const isVacSlot=(p,w)=>!!p&&(!!p.vacant||(p.startWeek>1&&w<p.startWeek));
+// a vacant spot counts as vacant unless a sub bowled in it that week
+const isVac=(p,w,gm)=>{ if(!isVacSlot(p,w)) return false; const g=gm||(weeks&&weeks[w]&&weeks[w].games)||{}, e=g[p.id];
+  return !(e&&!e.abs&&e.sub&&config.subs.some(x=>x.id===e.sub)); };
 // establishing averages: once a bowler has 3 games, the average of those games sets the handicap,
 // including for the week the 3rd game is bowled. Until then the starting average (if any) is used.
 const EST_GAMES=3;
@@ -187,7 +239,7 @@ function estAvg(pr,thisG){ const n=pr?.games||0, pins=pr?.pins||0, start=pr?.sta
   if(n>=EST_GAMES){ const a=Math.floor(pins/n); return {avg:a,hcp:hcpFor(a)}; }
   const k=thisG.length; if(n+k>=EST_GAMES){ const a=Math.floor((pins+thisG.reduce((x,v)=>x+v,0))/(n+k)); return {avg:a,hcp:hcpFor(a),est:true}; }
   const a=start||(n?Math.floor(pins/n):0); return {avg:a,hcp:a?hcpFor(a):0,pending:!start}; }
-function weekGamesFor(gm,pid,w){ const out=[]; for(const t of config.teams) for(const p of t.players){ if(isVac(p,w)) continue; const e=gm[p.id]; if(!e||e.abs) continue;
+function weekGamesFor(gm,pid,w){ const out=[]; for(const t of config.teams) for(const p of t.players){ if(isVac(p,w,gm)) continue; const e=gm[p.id]; if(!e||e.abs) continue;
   if(((e.sub&&config.subs.some(x=>x.id===e.sub))?e.sub:p.id)!==pid) continue; for(const v of (e.g||[])) if(v!=null&&v!=="") out.push(Number(v)); } return out; }
 const slotById=id=>{ for(const t of config.teams) for(const p of t.players) if(p.id===id) return p; return null; };
 
@@ -208,7 +260,7 @@ function normalize(c){
       let id=op.id; if(!id){ let n=j+1; while(used.has(`t${i+1}p${n}`)) n++; id=`t${i+1}p${n}`; } used.add(id);
       players.push({id, name:op.name||`Bowler ${i+1}-${j+1}`, startAvg:Number(op.startAvg)||0, vacant:!!op.vacant, startWeek:Number(op.startWeek)||0});
     }
-    teams.push({id:`t${i+1}`, name:old.name||`Team ${i+1}`, players});
+    teams.push({id:`t${i+1}`, name:old.name||`Team ${i+1}`, ...(/^#[0-9a-f]{6}$/i.test(old.color||"")?{color:old.color}:{}), players});
   }
   c.teams=teams;
   c.subs=(c.subs||[]).map(s=>({id:s.id,name:s.name||"Sub",startAvg:Number(s.startAvg)||0}));
@@ -224,21 +276,37 @@ function roundRobin(n, weekIdx){
 const hcpFor = avg => { if(!avg) return 0; let h=Math.floor(Math.max(0,config.hcpBasis-avg)*config.hcpPct/100); if(config.hcpMax>0) h=Math.min(h,config.hcpMax); return h; };
 
 // ---------- the whole season, computed from raw scores ----------
+// team colours: picked in Teams, otherwise one from this palette by team number
+const TEAM_COLORS=["#1f5fbf","#d9480f","#2f9e44","#7048e8","#c2255c","#0c8599","#e67700","#5c940d","#9c36b5","#495057","#1864ab","#a61e4d"];
+const teamColor=id=>{ const i=config.teams.findIndex(t=>t.id===id); const t=config.teams[i]; return (t&&t.color)||TEAM_COLORS[(i<0?0:i)%TEAM_COLORS.length]; };
+const chip=id=>`<span class="tchip" style="--tc:${teamColor(id)}" aria-hidden="true"></span>`;
+const N=n=>n===""||n==null?"":Number(n).toLocaleString();
+const RUN_NAMES={2:"Double",3:"Turkey",4:"Four Bagger",5:"Five Bagger",6:"Six Pack",7:"Seven Bagger",8:"Eight Bagger",9:"Nine Bagger",10:"Ten Bagger",11:"Eleven in a row",12:"Perfect game"};
+// strikes and spares from one game's frames as sent by the score sheet: [["X",""],["7","/"],...,["X","X","X"]]
+function frameStats(fr){ const o={strikes:0,sChances:0,spares:0,spChances:0,turkeys:0,best:0}; if(!Array.isArray(fr)||fr.length<10) return null;
+  let run=0; const ball=c=>{ if(c==="X"){ run++; o.best=Math.max(o.best,run); if(run%3===0) o.turkeys++; } else run=0; };
+  for(let f=0;f<10;f++){ const b=(fr[f]||[]).map(x=>String(x||""));
+    if(f<9){ o.sChances++; if(b[0]==="X"){ o.strikes++; ball("X"); } else { o.spChances++; ball(b[0]); if(b[1]==="/") o.spares++; ball(b[1]); } }
+    else { o.sChances++; if(b[0]==="X"){ o.strikes++; ball("X"); o.sChances++;
+        if(b[1]==="X"){ o.strikes++; ball("X"); o.sChances++; if(b[2]==="X"){ o.strikes++; ball("X"); } else ball(b[2]); }
+        else { o.spChances++; ball(b[1]); if(b[2]==="/") o.spares++; ball(b[2]); } }
+      else { o.spChances++; ball(b[0]); if(b[1]==="/"){ o.spares++; ball("/"); o.sChances++; if(b[2]==="X"){ o.strikes++; ball("X"); } else ball(b[2]); } else ball(b[1]); } } }
+  return o; }
 function compute(){
   const G=config.gamesPerWeek, players={}, teamOf={};
-  config.teams.forEach(t=>t.players.forEach(p=>{players[p.id]={...p,team:t.name,teamId:t.id,pins:0,games:0,hg:0,hs:0}; teamOf[p.id]=t.id;}));
-  config.subs.forEach(s=>{players[s.id]={...s,team:"Sub",teamId:null,isSub:true,pins:0,games:0,hg:0,hs:0};});
-  const teams={}; config.teams.forEach(t=>teams[t.id]={id:t.id,name:t.name,won:0,lost:0,scratch:0,hdcp:0,weeks:0});
-  const weekly={}, season={sg:[],ss:[],hg:[],hs:[],tsg:[],tss:[],thg:[],ths:[]}, results={};
+  config.teams.forEach(t=>t.players.forEach(p=>{players[p.id]={...p,team:t.name,teamId:t.id,pins:0,games:0,hg:0,hs:0,hist:[],fs:null}; teamOf[p.id]=t.id;}));
+  config.subs.forEach(s=>{players[s.id]={...s,team:"Sub",teamId:null,isSub:true,pins:0,games:0,hg:0,hs:0,hist:[],fs:null};});
+  const teams={}; config.teams.forEach(t=>teams[t.id]={id:t.id,name:t.name,won:0,lost:0,scratch:0,hdcp:0,weeks:0,form:[]});
+  const weekly={}, season={sg:[],ss:[],hg:[],hs:[],tsg:[],tss:[],thg:[],ths:[],poa:[]}, results={};
   const nums=Object.keys(weeks).map(Number).sort((a,b)=>a-b);
   const slotOf={}; config.teams.forEach(t=>t.players.forEach(p=>slotOf[p.id]=p));
   for(const w of nums){
     const wk=weeks[w]; if(!wk) continue;
     const entering={};
     for(const pid in players) entering[pid]=estAvg(players[pid],weekGamesFor(wk.games||{},pid,w));
-    const W={sg:[],ss:[],hg:[],hs:[],tsg:[],tss:[],thg:[],ths:[]}; weekly[w]=W; results[w]=[];
+    const W={sg:[],ss:[],hg:[],hs:[],tsg:[],tss:[],thg:[],ths:[],poa:[]}; weekly[w]=W; results[w]=[];
     const line=(pid)=>{ const sp=slotOf[pid];
-      if(sp&&isVac(sp,w)){ const V=VAC(); return {pid,bowler:pid,abs:false,vac:true,gs:Array(G).fill(V.score),avg:0,hcp:V.hcp}; }
+      if(sp&&isVac(sp,w,wk.games||{})){ const V=VAC(); return {pid,bowler:pid,abs:false,vac:true,gs:Array(G).fill(V.score),avg:0,hcp:V.hcp}; }
       const e=(wk.games||{})[pid]||{};
       const bowler=(!e.abs&&e.sub&&players[e.sub])?e.sub:pid; const en=entering[bowler];
       const gs=[]; for(let g=0;g<G;g++){let v=e.abs?Math.max(0,en.avg-config.absentPenalty):(e.g||[])[g]; gs.push(v===""||v==null?null:Number(v));}
@@ -262,6 +330,7 @@ function compute(){
         teams[m.a].won+=pa; teams[m.a].lost+=pb; teams[m.b].won+=pb; teams[m.b].lost+=pa;
         teams[m.a].scratch+=A.scr.reduce((s,v)=>s+v,0); teams[m.b].scratch+=B.scr.reduce((s,v)=>s+v,0);
         teams[m.a].hdcp+=ta; teams[m.b].hdcp+=tb; teams[m.a].weeks++; teams[m.b].weeks++;
+        if(complete){ teams[m.a].form.push({w,r:pa>pb?"W":pa<pb?"L":"T"}); teams[m.b].form.push({w,r:pb>pa?"W":pb<pa?"L":"T"}); }
       }
       results[w].push({a:m.a,b:m.b,pa,pb,ta,tb,complete,any});
     }
@@ -272,6 +341,12 @@ function compute(){
       real.forEach(v=>{W.sg.push({...tag,v}); W.hg.push({...tag,v:v+l.hcp}); p.hg=Math.max(p.hg,v);});
       if(real.length===G){const s=real.reduce((a,b)=>a+b,0); W.ss.push({...tag,v:s}); W.hs.push({...tag,v:s+l.hcp*G}); p.hs=Math.max(p.hs,s);}
       p.pins+=real.reduce((a,b)=>a+b,0); p.games+=real.length;
+      p.hist.push({week:w,gs:l.gs.slice(),avg:l.avg,hcp:l.hcp,team:tm.name,teamId:tm.id,sub:p.isSub});
+      if(l.avg>0) W.poa.push({...tag,v:real.reduce((a,b)=>a+b,0)-l.avg*real.length});
+      const fr=((wk.games||{})[slot.id]||{}).fr;
+      if(Array.isArray(fr)) l.gs.forEach((v,g)=>{ if(v==null) return; const x=frameStats(fr[g]); if(!x) return;
+        const f=p.fs||(p.fs={games:0,strikes:0,sChances:0,spares:0,spChances:0,turkeys:0,best:0});
+        f.games++; ["strikes","sChances","spares","spChances","turkeys"].forEach(k=>f[k]+=x[k]); f.best=Math.max(f.best,x.best); });
     }
     for(const k in W){W[k].sort((a,b)=>b.v-a.v); season[k].push(...W[k]);}
   }
@@ -282,17 +357,20 @@ function compute(){
 
 // ---------- rendering ----------
 function render(){
-  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  document.querySelectorAll("#tabs button[data-tab],#secList button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  const secTabs={scores:"Enter Scores",teams:"Teams",export:"Print & Export",web:"Website",settings:"Settings"};
+  $("#secBtn").textContent=(secTabs[tab]?"Secretary: "+secTabs[tab]:"Secretary")+" ▾"; $("#secBtn").setAttribute("aria-selected",secTabs[tab]?"true":"false");
   if(!loaded.config){ $("#view").innerHTML=`<div class="empty">Loading league…</div>`; return; }
   if(!config){ renderSetup(); return; }
   const S=compute();
   $("#wlText").textContent=`Welcome to the ${config.season||""}`.trim();
-  $("#lgMeta").textContent=`${config.teamsCount} teams · ${config.playersPerTeam} per team · week ${S.weeksBowled.length} of ${config.weeks} · handicap ${config.hcpPct}% of ${config.hcpBasis} · app v12.9`;
+  $("#lgMeta").textContent=`${config.teamsCount} teams · ${config.playersPerTeam} per team · week ${S.weeksBowled.length} of ${config.weeks} · handicap ${config.hcpPct}% of ${config.hcpBasis}`;
   const v=$("#view");
   const ro = canWrite?"":`<div class="banner">You're viewing this league read-only. Only the league secretary can enter scores or change settings.</div>`;
   if(tab==="standings") v.innerHTML=ro+standings(S);
   else if(tab==="results") v.innerHTML=resultsView(S);
   else if(tab==="scores") renderEntry(S);
+  else if(tab==="live") renderLive(S);
   else if(tab==="bowlers") v.innerHTML=bowlers(S);
   else if(tab==="highs") v.innerHTML=highs(S);
   else if(tab==="teams") renderTeams();
@@ -303,38 +381,50 @@ function render(){
 
 function teamRosters(S,title="Team Rosters"){
   const wks=S.weeksBowled, w=wks[wks.length-1]||0;
-  const rrow=p=>{ const x=S.players[p.id]; if(isVac(p,w)) return `<tr><td class="l muted">Vacant</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
-    return `<tr><td class="l"><b>${esc(p.name)}</b></td><td>${x.avg?(x.est?x.avg+"e":x.avg):""}</td><td>${x.avg?x.hcp:""}</td><td>${x.pins?x.pins.toLocaleString():""}</td><td>${x.games||""}</td><td>${x.hg||""}</td><td>${x.hs||""}</td></tr>`; };
-  const rtab=(title,ps)=>`<div class="card sec"><h3 style="margin:0">${esc(title)}</h3><div class="tbl" style="border:0;border-radius:0"><table><thead><tr><th class="l">Name</th><th>Avg</th><th>Hdcp</th><th>Total Pins</th><th>Games</th><th>High Game</th><th>High Series</th></tr></thead><tbody>${ps.map(rrow).join("")}</tbody></table></div></div>`;
+  const rrow=p=>{ const x=S.players[p.id]; if(isVacSlot(p,w)) return `<tr><td class="l muted">Vacant</td><td></td><td></td><td class="hm"></td><td class="hm"></td><td></td><td class="hm"></td></tr>`;
+    return `<tr><td class="l"><b><button class="blink" data-pid="${p.id}">${esc(p.name)}</button></b></td><td>${x.avg?(x.est?x.avg+"e":x.avg):""}</td><td>${x.avg?x.hcp:""}</td><td class="hm">${N(x.pins)||""}</td><td class="hm">${x.games||""}</td><td>${x.hg||""}</td><td class="hm">${x.hs||""}</td></tr>`; };
+  const rtab=(title,ps,tid)=>`<div class="card sec"${tid?` style="border-top:5px solid ${teamColor(tid)}"`:""}><h3 style="margin:0">${tid?chip(tid):""}${esc(title)}</h3><div class="tbl" style="border:0;border-radius:0"><table><thead><tr><th class="l">Name</th><th>Avg</th><th>Hdcp</th><th class="hm">Total Pins</th><th class="hm">Games</th><th>High Game</th><th class="hm">High Series</th></tr></thead><tbody>${ps.map(rrow).join("")}</tbody></table></div></div>`;
   const usedSubs=config.subs.filter(s=>S.players[s.id].games>0);
-  return `<section class="sec"><h2>${esc(title)}</h2><div class="grid2 ros">${config.teams.map((t,i)=>rtab(`${i+1} - ${t.name}`,t.players)).join("")}${usedSubs.length?rtab("Substitutes",usedSubs):""}</div>
+  return `<section class="sec"><h2>${esc(title)}</h2><div class="grid2 ros">${config.teams.map((t,i)=>rtab(t.name,t.players,t.id)).join("")}${usedSubs.length?rtab("Substitutes",usedSubs):""}</div>
     <p class="note">${w?`Season stats through week ${w}. Avg and Hdcp are for week ${w+1}.`:"No games bowled yet. Avg and Hdcp show starting averages."} “e” = average not yet established (fewer than 3 games). High game and series are scratch.</p></section>`;
 }
 function standings(S){
   // laid out like the printed Standings sheet
   const wks=S.weeksBowled, w=wks[wks.length-1], G=config.gamesPerWeek;
   const tnum=id=>config.teams.findIndex(t=>t.id===id)+1, tname=id=>config.teams.find(t=>t.id===id)?.name||"";
-  const lw={}; if(w) for(const r of (S.results[w]||[])){ lw[r.a]=[r.pa,r.pb]; lw[r.b]=[r.pb,r.pa]; }
+  const lw={}; if(w) for(const r of (S.results[w]||[])){ if(!r.any) continue; lw[r.a]=[r.pa,r.pb]; lw[r.b]=[r.pb,r.pa]; }
   const hiT=(k,id)=>{ const x=S.season[k].find(e=>e.pid===id); return x?x.v:""; };
   const ts=Object.values(S.teams).sort((a,b)=>b.won-a.won||b.hdcp-a.hdcp);
   const sub=`<p class="note">${w?`Week ${w} of ${config.weeks}${weeks[w]?.date?" · "+esc(weeks[w].date):""} · `:""}Handicap ${config.hcpPct}% of ${config.hcpBasis}${config.hcpMax>0?", max "+config.hcpMax:""}</p>`;
-  const stand=`<section class="sec"><h2>Team Standings</h2>${sub}<div class="tbl"><table><thead><tr><th>Place</th><th class="l">Team Name</th><th>Pts Won</th><th>Pts Lost</th><th>% Won</th><th>Last Wk</th><th>Scratch Pins</th><th>Hdcp Pins</th><th>Pins+Hdcp</th><th>Hi Hdcp Gm</th><th>Hi Hdcp Sr</th></tr></thead><tbody>
-    ${ts.map((t,i)=>`<tr><td class="rank">${i+1}</td><td class="l"><b>${esc(t.name)}</b></td><td class="num-strong">${fmt(t.won)}</td><td>${fmt(t.lost)}</td><td>${t.won+t.lost?((t.won/(t.won+t.lost))*100).toFixed(1):""}</td>
-      <td>${lw[t.id]?fmt(lw[t.id][0])+"-"+fmt(lw[t.id][1]):""}</td><td>${t.scratch.toLocaleString()}</td><td>${(t.hdcp-t.scratch).toLocaleString()}</td><td>${t.hdcp.toLocaleString()}</td><td>${hiT("thg",t.id)}</td><td>${hiT("ths",t.id)}</td></tr>`).join("")}
+  // place last week, for the up/down arrows
+  const prevRank={}; if(w&&wks.length>1){ const P=computeThrough(wks[wks.length-2]); Object.values(P.teams).sort((a,b)=>b.won-a.won||b.hdcp-a.hdcp).forEach((t,i)=>prevRank[t.id]=i+1); }
+  const lead=ts.length?ts[0].won:0;
+  const move=(t,i)=>{ const pr=prevRank[t.id]; if(!pr) return ""; const d=pr-(i+1); return d>0?`<span class="mv up" title="Up ${d} since last week">▲${d}</span>`:d<0?`<span class="mv dn" title="Down ${-d} since last week">▼${-d}</span>`:`<span class="mv eq" title="Same place as last week">–</span>`; };
+  const form=t=>t.form.slice(-4).map(f=>`<span class="fd ${f.r}" title="Week ${f.w}: ${f.r==="W"?"won":f.r==="L"?"lost":"tied"}">${f.r}</span>`).join("");
+  const pct=t=>t.won+t.lost?((t.won/(t.won+t.lost))*100).toFixed(1):"";
+  const behind=t=>t.won===lead?"—":fmt(lead-t.won);
+  const stand=`<section class="sec"><h2>Team Standings</h2>${sub}<div class="tbl dOnly"><table><thead><tr><th>Place</th><th class="l">Team</th><th>Pts Won</th><th>Pts Lost</th><th>% Won</th><th>Behind</th><th>Last Wk</th><th class="l">Recent</th><th>Scratch Pins</th><th>Hdcp Pins</th><th>Pins+Hdcp</th><th>Hi Hdcp Gm</th><th>Hi Hdcp Sr</th></tr></thead><tbody>
+    ${ts.map((t,i)=>`<tr><td class="rank">${i+1} ${move(t,i)}</td><td class="l"><b>${chip(t.id)}${esc(t.name)}</b></td><td class="num-strong">${fmt(t.won)}</td><td>${fmt(t.lost)}</td><td>${pct(t)}</td><td>${behind(t)}</td>
+      <td>${lw[t.id]?fmt(lw[t.id][0])+"–"+fmt(lw[t.id][1]):""}</td><td class="l">${form(t)}</td><td>${N(t.scratch)}</td><td>${N(t.hdcp-t.scratch)}</td><td>${N(t.hdcp)}</td><td>${N(hiT("thg",t.id))}</td><td>${N(hiT("ths",t.id))}</td></tr>`).join("")}
     </tbody></table></div>
-    <p class="note">Each match is worth ${fmt(config.ptsPerGame)} point${config.ptsPerGame==1?"":"s"} per game plus ${fmt(config.ptsSeries)} for the higher series, all with handicap. Ties split the points.</p></section>`;
+    <div class="mOnly scards">${ts.map((t,i)=>`<div class="scard" style="--tc:${teamColor(t.id)}"><div class="sc1"><span class="srank">${i+1}</span><b>${esc(t.name)}</b>${move(t,i)}<span class="spts">${fmt(t.won)}<small>–${fmt(t.lost)}</small></span></div>
+      <div class="sbar"><span style="width:${pct(t)||0}%"></span></div>
+      <div class="sc2"><span>${pct(t)?pct(t)+"% won":"No points yet"}${t.won!==lead?` · ${fmt(lead-t.won)} behind`:i===0&&lead?" · leader":""}</span><span>${form(t)}</span></div>
+      <div class="sc3">Pins+Hdcp ${N(t.hdcp)} · Hi game ${N(hiT("thg",t.id))||"—"} · Hi series ${N(hiT("ths",t.id))||"—"}</div></div>`).join("")}</div>
+    <p class="note">Each match is worth ${fmt(config.ptsPerGame)} point${config.ptsPerGame==1?"":"s"} per game plus ${fmt(config.ptsSeries)} for the higher series, all with handicap. Ties split the points. ▲▼ show places gained or lost since last week; Recent shows the last few weeks won (W), lost (L) or tied (T).</p></section>`;
   if(!w) return `${stand}<div class="card empty">No scores yet. Open <b>Enter Scores</b> to record week 1.</div>`;
   const md=weekDetail(w);
   const gh=[...Array(G)].map((_,g)=>`<th>-${g+1}-</th>`).join("");
-  const mside=(X,pts,tot)=>`<td class="l"><b>${tnum(X.t.id)}-${esc(X.t.name)}</b></td>${X.tot.map(v=>`<td>${v??""}</td>`).join("")}<td>${tot}</td><td class="num-strong">${fmt(pts)}</td>`;
-  const mtab=`<div class="tbl"><table><thead><tr><th class="l">Team</th>${gh}<th>Total</th><th>Won</th><th></th><th class="l">Team</th>${gh}<th>Total</th><th>Won</th></tr></thead><tbody>
+  const mside=(X,pts,tot)=>`<td class="l"><b>${chip(X.t.id)}${esc(X.t.name)}</b></td>${X.tot.map(v=>`<td>${N(v)}</td>`).join("")}<td>${N(tot)}</td><td class="num-strong">${fmt(pts)}</td>`;
+  const mlist=`<div class="mOnly">${md.map(m=>`<div class="mline"><span>${chip(m.A.t.id)}<b>${esc(m.A.t.name)}</b> ${m.done?N(m.sa):""}</span><span class="mpts">${m.A.tot.some(v=>v!=null)||m.B.tot.some(v=>v!=null)?fmt(m.pa)+"–"+fmt(m.pb):'<small class="muted">vs</small>'}</span><span>${m.done?N(m.sb):""} <b>${esc(m.B.t.name)}</b>${chip(m.B.t.id)}</span></div>`).join("")}</div>`;
+  const mtab=mlist+`<div class="tbl dOnly"><table><thead><tr><th class="l">Team</th>${gh}<th>Total</th><th>Won</th><th></th><th class="l">Team</th>${gh}<th>Total</th><th>Won</th></tr></thead><tbody>
     ${md.map(m=>`<tr>${mside(m.A,m.pa,m.done?m.sa:"")}<td class="vs" style="text-align:center">vs</td>${mside(m.B,m.pb,m.done?m.sb:"")}</tr>`).join("")}</tbody></table></div>`;
   const nm=w<config.weeks?((weeks[w+1]?.matchups)||roundRobin(config.teamsCount,w)).filter(x=>x.a&&x.b):[];
   const review=`<section class="sec"><h2>Review of Week ${w}</h2><p class="note">Team totals with handicap for each game.</p>${mtab}
-    ${nm.length?`<p class="note">Week ${w+1}: ${nm.map(x=>`${tnum(x.a)}-${esc(tname(x.a))} vs ${tnum(x.b)}-${esc(tname(x.b))}`).join(" · ")}</p>`:""}</section>`;
+    ${nm.length?`<p class="note"><b>Next up, week ${w+1}:</b> ${nm.map((x,i)=>`${esc(tname(x.a))} vs ${esc(tname(x.b))}${lanesFor(config,w+1,i,x)?" (lanes "+esc(lanesFor(config,w+1,i,x))+")":""}`).join(" · ")}</p>`:""}</section>`;
   const rosters=teamRosters(S);
   const cats=[["Scratch Game","sg"],["Scratch Series","ss"],["Hdcp Game","hg"],["Hdcp Series","hs"],["Team Scratch Game","tsg"],["Team Scratch Series","tss"],["Team Hdcp Game","thg"],["Team Hdcp Series","ths"]];
-  const cell=x=>x?`${esc(x.name)} <b>${x.v}</b>`:"";
+  const cell=x=>x?`${esc(x.name)} <b>${N(x.v)}</b>`:"";
   const highs=`<section class="sec"><h2>High Scores</h2><div class="tbl"><table><thead><tr><th class="l"></th><th class="l">1st</th><th class="l">2nd</th><th class="l">3rd</th></tr></thead><tbody>
     ${cats.map(([l,k])=>{ const t=top3(S.season[k]); return `<tr><td class="l"><b>${l}</b></td>${[0,1,2].map(i=>`<td class="l">${cell(t[i])}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>
     <p class="note">Season to date through week ${w}.</p></section>`;
@@ -346,16 +436,55 @@ function bowlers(S){
   const ps=Object.values(S.players).filter(p=>!p.vacant).sort((a,b)=>b.avg-a.avg||a.name.localeCompare(b.name));
   return `<section class="sec"><h2>Averages &amp; Handicaps</h2>
   <p class="note">Handicap = ${config.hcpPct}% of (${config.hcpBasis} − average), rounded down${config.hcpMax>0?`, capped at ${config.hcpMax}`:""}. The handicap shown applies to the next week bowled. Bowlers establish an average after 3 games; until then the starting average shows, marked “est”. Absent (blind) games count for the team but not for the bowler's average. Vacant spots are not listed.</p>
-  <div class="tbl"><table><thead><tr><th>Bowler</th><th class="l">Team</th><th>Games</th><th>Pins</th><th>Average</th><th>Handicap</th><th>High Game</th><th>High Series</th></tr></thead><tbody>
-  ${ps.map(p=>`<tr><td class="l"><b>${esc(p.name)}</b></td><td class="l muted">${esc(p.team)}</td><td>${p.games}</td><td>${p.pins.toLocaleString()}</td>
-  <td class="num-strong">${p.avg||"—"}${p.est&&p.avg?' <span class="pill">est</span>':""}</td><td class="num-strong">${p.avg?p.hcp:"—"}</td><td>${p.hg||"—"}</td><td>${p.hs||"—"}</td></tr>`).join("")}
+  <p class="note">Tap a bowler's name for their game-by-game history.</p>
+  <div class="tbl"><table><thead><tr><th class="l">Bowler</th><th class="l hm">Team</th><th class="hm">Games</th><th class="hm">Pins</th><th>Average</th><th>Hdcp</th><th>High Game</th><th class="hm">High Series</th></tr></thead><tbody>
+  ${ps.map(p=>`<tr><td class="l"><b>${p.teamId?chip(p.teamId):'<span class="tchip" style="--tc:#adb5bd" aria-hidden="true"></span>'}<button class="blink" data-pid="${p.id}">${esc(p.name)}</button></b></td><td class="l muted hm">${esc(p.team)}</td><td class="hm">${p.games}</td><td class="hm">${N(p.pins)}</td>
+  <td class="num-strong">${p.avg||"—"}${p.est&&p.avg?' <span class="pill">est</span>':""}</td><td class="num-strong">${p.avg?p.hcp:"—"}</td><td>${p.hg||"—"}</td><td class="hm">${p.hs||"—"}</td></tr>`).join("")}
   </tbody></table></div></section>`;
 }
 
-function topList(title,arr,showWeek){
-  const items=top3(arr);
-  return `<div class="card hs"><h3>${title}</h3>${items.length?`<ol>${items.map((x,i)=>`<li><div class="who"><span class="medal">${i+1}.</span><b>${esc(x.name)}</b><span>${esc(x.team)}${showWeek?` · week ${x.week}`:""}</span></div><div class="score">${x.v}</div></li>`).join("")}</ol>`:`<p class="muted small">No scores yet.</p>`}</div>`;
+function topList(title,arr,showWeek,fmtV){
+  const items=top3(arr).filter(x=>!fmtV||x.v>0);
+  return `<div class="card hs"><h3>${title}</h3>${items.length?`<ol>${items.map((x,i)=>`<li><div class="who"><span class="medal">${i+1}.</span><b>${esc(x.name)}</b><span>${esc(x.team)}${showWeek?` · week ${x.week}`:""}</span></div><div class="score">${fmtV?fmtV(x.v):N(x.v)}</div></li>`).join("")}</ol>`:`<p class="muted small">No scores yet.</p>`}</div>`;
 }
+// ---------- bowler pages ----------
+function bowlerPage(S,pid){ const p=S.players[pid]; if(!p) return "";
+  const G=config.gamesPerWeek, tid=p.teamId, col=tid?teamColor(tid):"#868e96";
+  const pts=[]; let pins=0,n=0; p.hist.forEach(h=>{ h.gs.forEach(v=>{ if(v!=null){ pins+=v; n++; } }); if(n) pts.push({w:h.week,a:pins/n}); });
+  let chart="";
+  if(pts.length>=2){ const W=320,H=120,pad=26, lo=Math.floor(Math.min(...pts.map(x=>x.a))/10)*10-10, hi=Math.ceil(Math.max(...pts.map(x=>x.a))/10)*10+10;
+    const X=i=>pad+i*(W-pad-10)/(pts.length-1), Y=a=>H-18-(a-lo)/(hi-lo||1)*(H-30);
+    chart=`<svg viewBox="0 0 ${W} ${H}" class="bchart" role="img" aria-label="Average after each week, from ${Math.floor(pts[0].a)} to ${Math.floor(pts[pts.length-1].a)}">
+      <text x="2" y="${Y(hi)+4}" class="ax">${hi}</text><text x="2" y="${Y(lo)+4}" class="ax">${lo}</text>
+      <line x1="${pad}" x2="${W-6}" y1="${Y(lo)}" y2="${Y(lo)}" class="gl"/><line x1="${pad}" x2="${W-6}" y1="${Y(hi)}" y2="${Y(hi)}" class="gl"/>
+      <polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map((x,i)=>X(i)+","+Y(x.a)).join(" ")}"/>
+      ${pts.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.a)}" r="3.5" fill="${col}"/><text x="${X(i)}" y="${H-3}" class="ax" text-anchor="middle">Wk ${x.w}</text>`).join("")}</svg>`; }
+  const f=p.fs, pc=(a,b)=>b?Math.round(a/b*1000)/10+"%":"—";
+  const stat=(l,v)=>`<div class="bst"><span>${l}</span><b>${v}</b></div>`;
+  const rows=[...p.hist].reverse().map(h=>{ const real=h.gs.filter(v=>v!=null), ser=real.reduce((a,b)=>a+b,0), o=h.avg?ser-h.avg*real.length:null;
+    return `<tr><td class="l">Week ${h.week}${h.sub?` <span class="pill">sub · ${esc(h.team)}</span>`:""}</td>${[...Array(G)].map((_,g)=>`<td>${h.gs[g]??""}</td>`).join("")}<td class="num-strong">${ser}</td><td class="hm">${h.avg||""}</td><td class="${o>0?"up":o<0?"dn":""}">${o==null?"":(o>0?"+":"")+o}</td></tr>`; }).join("");
+  return `<div class="bphead" style="--tc:${col}"><div><h2>${esc(p.name)}</h2><span>${esc(p.isSub?"Substitute":p.team)}</span></div></div>
+    <div class="bstats">${stat("Average",p.avg?(p.est?p.avg+" est":p.avg):"—")}${stat("Handicap",p.avg?p.hcp:"—")}${stat("Games",p.games)}${stat("High game",p.hg||"—")}${stat("High series",p.hs||"—")}
+      ${f&&f.games?stat("Strike %",pc(f.strikes,f.sChances))+stat("Spare %",pc(f.spares,f.spChances))+stat("Turkeys",f.turkeys)+stat("Best run",f.best?f.best+(RUN_NAMES[f.best]?" · "+RUN_NAMES[f.best]:""):"—"):""}</div>
+    ${chart?`<h3>Average through the season</h3>${chart}`:""}
+    <h3>Games</h3>${rows?`<div class="tbl"><table><thead><tr><th class="l">Week</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th><th class="hm">Avg in</th><th>+/− Avg</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="muted">No games bowled yet.</p>`}
+    ${f&&f.games?`<p class="note">Strike and spare stats come from ${f.games} game${f.games===1?"":"s"} scored frame by frame on the score sheet.</p>`:""}`; }
+function openBowler(pid){ const S=compute(), html=bowlerPage(S,pid); if(!html) return;
+  let o=$("#bpOverlay"); if(!o){ o=document.createElement("div"); o.id="bpOverlay"; o.className="bpover"; o.innerHTML=`<div class="bpbox" role="dialog" aria-modal="true" aria-label="Bowler"><button class="bpclose" aria-label="Close">×</button><div class="bpbody"></div></div>`; document.body.appendChild(o);
+    o.addEventListener("click",e=>{ if(e.target===o||e.target.closest(".bpclose")) o.hidden=true; }); document.addEventListener("keydown",e=>{ if(e.key==="Escape") o.hidden=true; }); }
+  o.querySelector(".bpbody").innerHTML=html; o.hidden=false; o.querySelector(".bpclose").focus(); }
+function strikeBoards(S){
+  const ps=Object.values(S.players).filter(p=>p.fs&&p.fs.games>=3);
+  if(!ps.length) return `<section class="sec"><h2>Strikes &amp; Spares</h2><div class="card empty">Strike and spare stats appear here once bowlers have 3 or more games scored frame by frame on the score sheet.</div></section>`;
+  const list=(title,arr,f)=>`<div class="card hs"><h3>${title}</h3><ol>${arr.slice(0,3).map((p,i)=>`<li><div class="who"><span class="medal">${i+1}.</span><b>${esc(p.name)}</b><span>${esc(p.team)}</span></div><div class="score">${f(p)}</div></li>`).join("")}</ol></div>`;
+  const pc=(a,b)=>b?Math.round(a/b*1000)/10:0;
+  const by=k=>[...ps].sort((a,b)=>k(b)-k(a)||a.name.localeCompare(b.name));
+  return `<section class="sec"><h2>Strikes &amp; Spares</h2><div class="highs">
+    ${list("Strike %",by(p=>pc(p.fs.strikes,p.fs.sChances)),p=>pc(p.fs.strikes,p.fs.sChances)+"%")}
+    ${list("Spare %",by(p=>pc(p.fs.spares,p.fs.spChances)),p=>pc(p.fs.spares,p.fs.spChances)+"%")}
+    ${list("Most Turkeys",by(p=>p.fs.turkeys).filter(p=>p.fs.turkeys>0),p=>p.fs.turkeys)}
+    ${list("Longest Strike Run",by(p=>p.fs.best).filter(p=>p.fs.best>1),p=>`${p.fs.best}<small>${RUN_NAMES[p.fs.best]||""}</small>`)}</div>
+    <p class="note">From games scored frame by frame on the score sheet (bowlers with 3 or more such games). Strike % counts every ball that could have been a strike, including the 10th frame's extra balls. Spare % counts every frame where the first ball left pins standing.</p></section>`; }
 function highs(S){
   const wks=S.weeksBowled; if(highsWeek==null||!wks.includes(highsWeek)) highsWeek=wks[wks.length-1]??null;
   const W=highsWeek?S.weekly[highsWeek]:{sg:[],ss:[],hg:[],hs:[],tsg:[],tss:[],thg:[],ths:[]};
@@ -363,7 +492,7 @@ function highs(S){
   return `<section class="sec"><h2>Season Highs</h2><div class="highs">
    ${topList("High Game · Scratch",S.season.sg,1)}${topList("High Series · Scratch",S.season.ss,1)}
    ${topList("High Game · Handicap",S.season.hg,1)}${topList("High Series · Handicap",S.season.hs,1)}</div>
-   <h3>Team</h3><div class="highs">${teamCards(S.season,1)}</div></section>
+   <h3>Team</h3><div class="highs">${teamCards(S.season,1)}</div></section>${strikeBoards(S)}
    <section class="sec"><div class="row"><h2>Weekly Highs</h2>
    <select id="hw" aria-label="Week">${wks.length?wks.map(w=>`<option value="${w}" ${w===highsWeek?"selected":""}>Week ${w}${weeks[w]?.date?" · "+esc(weeks[w].date):""}</option>`).join(""):"<option>No weeks bowled</option>"}</select></div>
    <div class="highs">${topList("High Game · Scratch",W.sg)}${topList("High Series · Scratch",W.ss)}${topList("High Game · Handicap",W.hg)}${topList("High Series · Handicap",W.hs)}</div>
@@ -378,19 +507,19 @@ function freshDraft(w){
            :{date:"",matchups:roundRobin(config.teamsCount,w-1),games:{}};
 }
 function renderEntry(S){
-  if(entryWeek==null){ const last=S.weeksBowled[S.weeksBowled.length-1]||0; entryWeek=Math.min(config.weeks,last+1)||1; }
-  if(!draft||draft._w!==entryWeek){ draft=freshDraft(entryWeek); draft._w=entryWeek; draftDirty=false; }
+  if(entryWeek==null) entryWeek=tonightWeek(S);
+  if(!draft||draft._w!==entryWeek){ draft=freshDraft(entryWeek); draft._w=entryWeek; draft._p=new Set(); draftDirty=false; }
   const G=config.gamesPerWeek, dis=canWrite?"":"disabled";
   const S2=entering(entryWeek,draft.games);
   const teamOpts=sel=>config.teams.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("");
   const side=(tid,mi,k)=>{const t=config.teams.find(x=>x.id===tid); if(!t) return "";
-    return `<div class="tbl"><table><thead><tr><th class="l">${esc(t.name)}</th><th class="absc">Abs</th><th>Avg</th><th>Hdcp</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th></tr></thead><tbody>
-    ${t.players.map(p=>{ if(isVac(p,entryWeek)){ const V=VAC(); return `<tr class="abs"><td class="l"><b>Vacant</b>${p.vacant?"":` <span class="pill">${esc(p.name)} starts wk ${p.startWeek}</span>`}</td><td class="absc"></td><td>—</td><td>${V.hcp}</td>${[...Array(G)].map(()=>`<td>${V.score}</td>`).join("")}<td class="num-strong" id="ser_${p.id}"></td></tr>`; }
+    return `<div class="tbl"><table><thead><tr><th class="l">${esc(t.name)}</th><th>Avg</th><th>Hdcp</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th><th>Abs</th></tr></thead><tbody>
+    ${t.players.map(p=>{ if(isVac(p,entryWeek,draft.games)){ const V=VAC(); return `<tr class="abs"><td class="l">${config.subs.length&&canWrite?`<select data-sub="${p.id}" aria-label="Sub for the vacant spot" style="max-width:11em"><option value="" selected>Vacant</option>${config.subs.map(s=>`<option value="${s.id}">Sub: ${esc(s.name)}</option>`).join("")}</select>`:"<b>Vacant</b>"}${p.vacant?"":` <span class="pill">${esc(p.name)} starts wk ${p.startWeek}</span>`}</td><td>—</td><td>${V.hcp}</td>${[...Array(G)].map(()=>`<td>${V.score}</td>`).join("")}<td class="num-strong" id="ser_${p.id}"></td><td></td></tr>`; }
       const e=draft.games[p.id]||{}; const bw=(!e.abs&&e.sub&&S2[e.sub])?e.sub:p.id; const en=S2[bw];
-      return `<tr data-p="${p.id}" class="${e.abs?"abs":""}"><td class="l">${nameCell(p,e,dis)}</td><td class="absc"><input type="checkbox" id="abs_${p.id}" data-abs="${p.id}" ${e.abs?"checked":""} ${dis} aria-label="${esc(p.name)} absent"></td><td id="av_${p.id}">${en.avg||"—"}</td><td id="hc_${p.id}">${en.avg?en.hcp:"—"}</td>
+      return `<tr data-p="${p.id}" class="${e.abs?"abs":""}"><td class="l">${nameCell(p,e,dis)}</td><td id="av_${p.id}">${en.avg||"—"}</td><td id="hc_${p.id}">${en.avg?en.hcp:"—"}</td>
       ${[...Array(G)].map((_,g)=>`<td><input class="g" id="g_${p.id}_${g}" inputmode="numeric" maxlength="3" data-p="${p.id}" data-g="${g}" value="${e.abs?"":esc((e.g||[])[g]??"")}" ${e.abs?"disabled":""} ${dis} aria-label="${esc(p.name)} game ${g+1}"></td>`).join("")}
-      <td class="num-strong" id="ser_${p.id}"></td></tr>`;}).join("")}
-    <tr class="tot"><td class="l">Scratch + Hdcp</td><td></td><td></td><td></td>${[...Array(G)].map((_,g)=>`<td id="tt_${mi}_${k}_${g}"></td>`).join("")}<td id="tt_${mi}_${k}_s"></td></tr>
+      <td class="num-strong" id="ser_${p.id}"></td><td><input type="checkbox" id="abs_${p.id}" data-abs="${p.id}" ${e.abs?"checked":""} ${dis} aria-label="${esc(p.name)} absent"></td></tr>`;}).join("")}
+    <tr class="tot"><td class="l">Scratch + Hdcp</td><td></td><td></td>${[...Array(G)].map((_,g)=>`<td id="tt_${mi}_${k}_${g}"></td>`).join("")}<td id="tt_${mi}_${k}_s"></td><td></td></tr>
     </tbody></table></div>`;};
   const v=$("#view");
   v.innerHTML=`${canWrite?"":`<div class="banner">Read-only: you can view weekly sheets but not change them.</div>`}
@@ -398,18 +527,80 @@ function renderEntry(S){
    <div class="row"><h2>Week</h2><select id="ew" aria-label="Week">${[...Array(config.weeks)].map((_,i)=>`<option value="${i+1}" ${i+1===entryWeek?"selected":""}>Week ${i+1}${weeks[i+1]?" ✓":""}</option>`).join("")}</select>
    <label class="f" style="flex-direction:row;align-items:center;gap:8px">Date <input type="date" id="edate" value="${esc(draft.date)}" ${dis}></label></div>
    <div class="row" id="saveRow"><button class="btn" id="saveWeek" ${dis}>Save week ${entryWeek}</button>${weeks[entryWeek]?`<button class="btn danger" id="clearWeek" ${dis}>Clear week</button>`:""}</div></div>
-   <p class="note">Handicaps shown are based on averages entering this week. Tick <b>Abs</b> (next to the name) for an absent bowler: the team gets a blind score of average − ${config.absentPenalty} each game. Vacant spots score ${VAC().score} + ${VAC().hcp} handicap = ${config.hcpBasis} each game. A bowler without 3 games yet gets an average and handicap as soon as their 3rd game is entered, and it counts for that week. Match points update as you type.</p>
+   <p class="note">Handicaps shown are based on averages entering this week. Tick <b>Abs</b> for an absent bowler: the team gets a blind score of average − ${config.absentPenalty} each game. Vacant spots score ${VAC().score} + ${VAC().hcp} handicap = ${config.hcpBasis} each game. A bowler without 3 games yet gets an average and handicap as soon as their 3rd game is entered, and it counts for that week. Match points update as you type.</p>
   </section>
   ${draft.matchups.map((m,mi)=>`<section class="card match"><div class="match-head">
     <div class="row"><select data-m="${mi}" data-side="a" ${dis} aria-label="Home team">${teamOpts(m.a)}</select><span class="vs">VS</span><select data-m="${mi}" data-side="b" ${dis} aria-label="Away team">${teamOpts(m.b)}</select></div>
+    <label class="row small" style="gap:6px">Lanes<input data-ml="${mi}" ${dis} style="width:6em" value="${esc(m.lanes||"")}" placeholder="${esc(lanesFor(config,entryWeek,mi,null)||"—")}" aria-label="Lanes for this match"></label>
     <div id="pts_${mi}" class="row small"></div></div>
-    <div class="grid2 entrygrid">${side(m.a,mi,"a")}${side(m.b,mi,"b")}</div></section>`).join("")}`;
+    <div class="grid2">${side(m.a,mi,"a")}${side(m.b,mi,"b")}</div></section>`).join("")}`;
   updateTotals();
 }
 function nameCell(p,e,dis){
   if(!config.subs.length) return esc(p.name);
   return `<select id="sub_${p.id}" data-sub="${p.id}" ${dis} ${e.abs?"disabled":""} aria-label="Who bowled for ${esc(p.name)}" style="max-width:11em">
     <option value="">${esc(p.name)}</option>${config.subs.map(s=>`<option value="${s.id}" ${e.sub===s.id?"selected":""}>Sub: ${esc(s.name)}</option>`).join("")}</select>`;
+}
+// ---------- tonight's week and the Live tab ----------
+const todayLocal=()=>{ const d=new Date(); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const weekHasScores=wk=>!!wk&&Object.values(wk.games||{}).some(e=>e&&(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)||(e.live||[]).some(Boolean)));
+// a week being bowled today, otherwise the week after the last one bowled
+function tonightWeek(S){ const t=todayLocal();
+  const tonight=Object.values(weeks).filter(w=>w&&w.date===t&&weekHasScores(w)).map(w=>w.week);
+  if(tonight.length) return Math.max(...tonight);
+  const last=S.weeksBowled[S.weeksBowled.length-1]||0; return Math.min(config.weeks,last+1)||1; }
+let liveWeek=null;
+function liveSide(tid,w,gm,en){ const t=config.teams.find(x=>x.id===tid), G=config.gamesPerWeek, V=VAC(), rows=[];
+  t.players.forEach(p=>{ const e=gm[p.id];
+    if(isVac(p,w,gm)){ rows.push({name:"Vacant",fixed:V.score,hcp:V.hcp}); return; }
+    if(!e){ rows.push({name:p.name,unknown:true,hcp:0}); return; }
+    if(e.abs){ const x=en[p.id]||{avg:0,hcp:0}; rows.push({name:p.name,fixed:Math.max(0,x.avg-config.absentPenalty),hcp:x.hcp,note:"absent"}); return; }
+    const bw=(e.sub&&en[e.sub])?e.sub:p.id, sub=bw!==p.id?config.subs.find(x=>x.id===bw):null;
+    rows.push({name:sub?sub.name:p.name,sub:!!sub,g:(e.g||[]).slice(0,G),live:e.live||[],hcp:(en[bw]||{hcp:0}).hcp}); });
+  const hc=rows.reduce((a,r)=>a+r.hcp,0), unknown=rows.some(r=>r.unknown), games=[];
+  for(let g=0;g<G;g++){ const has=r=>r.g&&r.g[g]!=null&&r.g[g]!=="", lv=r=>!has(r)&&r.live&&r.live[g];
+    const started=rows.some(r=>has(r)||lv(r)), done=!unknown&&rows.every(r=>r.fixed!==undefined||has(r));
+    const scr=rows.reduce((a,r)=>a+(r.fixed||0)+(has(r)?Number(r.g[g]):lv(r)?r.live[g].s:0),0);
+    const bowling=rows.filter(r=>r.g), thru=bowling.length?Math.min(...bowling.map(r=>has(r)?10:lv(r)?r.live[g].f:0)):10;
+    games.push({started,done,show:started||done,scr,tot:scr+hc,thru}); }
+  const shown=games.filter(x=>x.show);
+  return {t,rows,hc,games,unknown,ser:shown.reduce((a,x)=>a+x.tot,0),serScr:shown.reduce((a,x)=>a+x.scr,0),allDone:games.every(x=>x.done)}; }
+function renderLive(S){
+  const v=$("#view"), G=config.gamesPerWeek;
+  if(liveWeek==null) liveWeek=tonightWeek(S);
+  const w=liveWeek, wk=weeks[w]||{matchups:[]}, gm=wk.games||{}, en=entering(w,gm);
+  const ms=(wk.matchups&&wk.matchups.length)?wk.matchups:roundRobin(config.teams.length,w-1);
+  const when=new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});
+  const status=!srvOn()?`<div class="banner">Connect to the league server on the Website tab to see scores from the alley as they happen.</div>`
+    :srvState==="offline"?`<div class="banner">Can't reach the league server right now. These scores may be behind.</div>`:"";
+  const fmt=n=>n%1?n.toFixed(1):String(n);
+  const cards=ms.map((m,mi)=>{ if(!config.teams.find(t=>t.id===m.a)||!config.teams.find(t=>t.id===m.b)) return "";
+    const A=liveSide(m.a,w,gm,en), B=liveSide(m.b,w,gm,en), pts={a:0,b:0}, win=[];
+    const award=(x,y,p)=>{ if(x>y){pts.a+=p;return "a";} if(y>x){pts.b+=p;return "b";} pts.a+=p/2; pts.b+=p/2; return "t"; };
+    for(let g=0;g<G;g++) if(A.games[g].done&&B.games[g].done) win[g]=award(A.games[g].tot,B.games[g].tot,config.ptsPerGame);
+    const all=A.allDone&&B.allDone, sw=all?award(A.ser,B.ser,config.ptsSeries):null;
+    const cell=(x,won,thru)=>!x.show?`<td class="lvE">—</td>`:`<td class="${won?"lvW":""}${x.done?"":" lvP"}"><b>${x.tot}</b><small>${x.done?x.scr+" scr":thru===undefined?"in progress":(x.thru?"thru frame "+x.thru:"frame 1")}</small></td>`;
+    const teamRow=(X,sd)=>`<tr class="lvT"><td>${esc(X.t.name)}</td>${X.games.map((x,g)=>cell(x,win[g]===sd,x.thru)).join("")}${cell({show:X.games.some(x=>x.show),done:X.allDone,tot:X.ser,scr:X.serScr},sw===sd)}<td class="lvPts"><b>${fmt(pts[sd])}</b></td></tr>`;
+    const bowlerRows=X=>X.rows.map(r=>`<tr class="lvB"><td>${esc(r.name)}${r.sub?' <span class="pill">sub</span>':""}${r.note?` <span class="muted">${r.note}</span>`:""}</td>${[...Array(G)].map((_,g)=>{
+        if(r.unknown) return `<td class="muted">—</td>`; if(r.fixed!==undefined) return `<td class="muted">${r.fixed}</td>`;
+        const f=r.g[g]; if(f!=null&&f!=="") return `<td>${f}</td>`; const l=r.live[g]; return l?`<td class="lvP">${l.s}<small>f${l.f}</small></td>`:`<td></td>`; }).join("")}<td></td><td class="muted">${r.hcp}</td></tr>`).join("");
+    const lanes=lanesFor(config,w,mi,m);
+    const waiting=[A,B].filter(X=>X.unknown&&!X.games.some(x=>x.show)).map(X=>esc(X.t.name));
+    const result=all?(pts.a===pts.b?`Tied ${fmt(pts.a)}–${fmt(pts.b)}`:`${esc((pts.a>pts.b?A:B).t.name)} win ${fmt(Math.max(pts.a,pts.b))}–${fmt(Math.min(pts.a,pts.b))}`):"";
+    return `<section class="card lvCard"><div class="lvHead"><b>${esc(A.t.name)} vs ${esc(B.t.name)}</b><span>${lanes?"Lanes "+esc(lanes):""}</span></div>
+      <div class="tbl plain"><table><thead><tr><th class="l">Team</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th><th>Pts</th></tr></thead>
+      <tbody>${teamRow(A,"a")}${teamRow(B,"b")}</tbody></table></div>
+      ${result?`<p class="lvRes">${result}</p>`:""}
+      ${waiting.length?`<p class="note">Waiting for ${waiting.join(" and ")} to start.</p>`:""}
+      <details class="lvDet"><summary>Bowlers</summary><div class="tbl plain"><table><thead><tr><th class="l">Bowler</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th></th><th>Hdcp</th></tr></thead>
+      <tbody><tr><td colspan="${G+3}" class="lvTn">${esc(A.t.name)}</td></tr>${bowlerRows(A)}<tr><td colspan="${G+3}" class="lvTn">${esc(B.t.name)}</td></tr>${bowlerRows(B)}</tbody></table></div></details></section>`; }).join("");
+  const open=v.querySelectorAll(".lvDet[open]").length?[...v.querySelectorAll(".lvDet")].map(d=>d.open):null;
+  v.innerHTML=`<section class="sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Live scores</h2>
+    <label class="row small" style="gap:6px">Week<select id="lvw">${[...Array(config.weeks)].map((_,i)=>`<option value="${i+1}" ${i+1===w?"selected":""}>Week ${i+1}${weeks[i+1]&&weeks[i+1].date===todayLocal()?" (tonight)":""}</option>`).join("")}</select></label></div>
+    ${status}<p class="note">Totals include handicap, blinds and vacant spots. Grey numbers are games still being bowled, with the frame each team has reached. ${srvOn()?`Updates every few seconds. Last checked ${esc(when)}.`:""}</p>
+    <div class="lvGrid">${cards||`<div class="card empty">No matches scheduled this week.</div>`}</div></section>`;
+  if(open) v.querySelectorAll(".lvDet").forEach((d,i)=>{ if(open[i]) d.open=true; });
+  $("#lvw").onchange=e=>{ liveWeek=+e.target.value; render(); };
 }
 function entering(w,gm){
   // average/handicap for week w: games from earlier weeks, plus this week's games for a bowler still establishing (fewer than 3 games)
@@ -419,7 +610,7 @@ function entering(w,gm){
 }
 function updateTotals(){
   const G=config.gamesPerWeek, en=entering(entryWeek,draft.games);
-  const V=VAC(), vac=pid=>isVac(slotById(pid),entryWeek);
+  const V=VAC(), vac=pid=>isVac(slotById(pid),entryWeek,draft.games);
   const bw=pid=>{const e=draft.games[pid]||{}; return (!e.abs&&e.sub&&en[e.sub])?e.sub:pid;};
   const val=(pid,g)=>{const e=draft.games[pid]||{}; if(vac(pid)) return V.score; if(e.abs) return Math.max(0,en[pid].avg-config.absentPenalty); const x=(e.g||[])[g]; return x===""||x==null?null:Number(x);};
   config.teams.forEach(t=>t.players.forEach(p=>{ if(vac(p.id)) return; const x=en[bw(p.id)]||{avg:0,hcp:0}, av=document.getElementById("av_"+p.id), hc=document.getElementById("hc_"+p.id);
@@ -446,8 +637,9 @@ function renderTeams(){
   const dis=canWrite?"":"disabled";
   if(!teamsEdit){ $("#view").innerHTML=`<div class="row" style="justify-content:space-between"><h2>Teams &amp; Bowlers</h2>${canWrite?'<button class="btn" id="editTeams">Edit teams &amp; bowlers</button>':""}</div>${teamRosters(compute(),"Team Rosters")}`; return; }
   $("#view").innerHTML=`<section class="sec"><div class="row" style="justify-content:space-between"><h2>Edit Teams &amp; Bowlers</h2><span class="row"><button class="btn ghost" id="doneTeams">Back to rosters</button><button class="btn" id="saveTeams" ${dis}>Save teams</button></span></div>
-  <p class="note">Rename teams and bowlers and set each bowler's starting average (last season's or establishing average). Every bowler establishes an average after 3 games, and that average sets their handicap for the week it is established. The starting average is used only until then, for example for a blind score if they miss their first week. Use the arrows to set each team's bowling order. It sets the order on the score sheet, weekly results and recap, and past scores stay with each bowler. Tick <b>Vacant</b> only for an empty spot, never for a missed week (use <b>Abs</b> on Enter Scores for that). When someone fills it, untick Vacant, enter their name and starting average, and set <b>Starts Wk</b> to their first week: earlier weeks keep the vacant scores.</p>
-  <div class="grid2 teamgrid">${config.teams.map((t,i)=>`<div class="card sec"><label class="f">Team ${i+1}<input id="tn_${t.id}" value="${esc(t.name)}" ${dis}></label>
+  <p class="note">Rename teams and bowlers and set each bowler's starting average (last season's or establishing average). Every bowler establishes an average after 3 games, and that average sets their handicap for the week it is established. The starting average is used only until then, for example for a blind score if they miss their first week. Use the arrows to set each team's bowling order. It sets the order on the score sheet, weekly results and recap, and past scores stay with each bowler. Tick <b>Vacant</b> for an empty spot. When someone fills it, untick Vacant, enter their name and starting average, and set <b>Starts Wk</b> to their first week: earlier weeks keep the vacant scores.</p>
+  <div class="grid2 teamgrid">${config.teams.map((t,i)=>`<div class="card sec" style="border-top:5px solid ${teamColor(t.id)}"><label class="f">Team ${i+1}<input id="tn_${t.id}" value="${esc(t.name)}" ${dis}></label>
+    <div class="f" style="margin-top:6px">Team color<div class="swatches" role="radiogroup" aria-label="Team ${i+1} color">${TEAM_COLORS.map(c=>`<label class="sw8" style="--c:${c}"><input type="radio" name="tc_${t.id}" value="${c}" ${teamColor(t.id)===c?"checked":""} ${dis}><span></span></label>`).join("")}</div></div>
     <div class="tbl" style="border:0"><table><thead><tr><th>Bowler</th><th>Starting Avg</th><th>Vacant</th><th>Starts Wk</th><th>Order</th></tr></thead><tbody>
     ${t.players.map((p,j)=>`<tr><td class="l"><input id="pn_${p.id}" class="pname" value="${esc(p.name)}" ${dis} aria-label="Bowler name"></td><td><input id="pa_${p.id}" class="g" style="width:4.5em" inputmode="numeric" value="${p.startAvg||""}" ${dis} aria-label="Starting average"></td>
     <td style="text-align:center"><input type="checkbox" id="pv_${p.id}" ${p.vacant?"checked":""} ${dis} aria-label="Spot is vacant"></td>
@@ -466,19 +658,9 @@ function subsCard(dis){
    <td>${p.games}</td><td>${p.avg||"—"}</td><td>${p.games?'<span class="muted small">has bowled</span>':`<button class="btn danger" data-rm="${s.id}" ${dis} style="padding:5px 10px">Remove</button>`}</td></tr>`;}).join("")}
   </tbody></table></div>`:`<p class="muted small">No subs yet. Add one to let them bowl for any team.</p>`}</div>`;
 }
-// games a roster bowler has actually bowled (not as absent or replaced by a sub), whatever the spot's vacant setting
-function rawGames(pid){ let n=0; for(const w in weeks){ const e=((weeks[w]||{}).games||{})[pid]; if(!e||e.abs||e.sub) continue; for(const v of (e.g||[])) if(v!=null&&v!=="") n++; } return n; }
-function vacWarn(cb,pid,n){
-  document.querySelectorAll("tr.vacwarn").forEach(r=>r.remove());
-  const tr=cb.closest("tr"), nm=($("#pn_"+pid)?.value||"This bowler").trim();
-  const row=document.createElement("tr"); row.className="vacwarn";
-  row.innerHTML=`<td colspan="5" style="white-space:normal;text-align:left"><div class="banner" role="alert"><b>${esc(nm)} has ${n} game${n===1?"":"s"} this season.</b> Marking this spot Vacant hides all of their scores, average and high scores, and the team gets vacant scores for every week instead. If they just missed a week, use <b>Abs</b> on Enter Scores.
-    <div class="row" style="margin-top:8px"><button class="btn ghost" data-vacno="1">Keep ${esc(nm)}</button><button class="btn danger" data-vacyes="${pid}">Mark vacant anyway</button></div></div></td>`;
-  tr.after(row); row.querySelector("[data-vacno]").focus();
-}
 function collectTeams(){
   const c=JSON.parse(JSON.stringify(config));
-  c.teams.forEach(tm=>{const n=$("#tn_"+tm.id); if(n) tm.name=n.value.trim()||tm.name;
+  c.teams.forEach(tm=>{const n=$("#tn_"+tm.id); if(n) tm.name=n.value.trim()||tm.name; const col=document.querySelector(`input[name="tc_${tm.id}"]:checked`); if(col) tm.color=col.value;
     tm.players.forEach(p=>{const a=$("#pn_"+p.id), b=$("#pa_"+p.id), v=$("#pv_"+p.id), sw=$("#ps_"+p.id); if(a) p.name=a.value.trim()||p.name; if(b) p.startAvg=clamp(parseInt(b.value)||0,0,300);
       if(v) p.vacant=v.checked; if(sw) p.startWeek=p.vacant?0:clamp(parseInt(sw.value)||0,0,config.weeks);});});
   c.subs.forEach(s=>{const a=$("#sn_"+s.id), b=$("#sa_"+s.id); if(a) s.name=a.value.trim()||s.name; if(b) s.startAvg=clamp(parseInt(b.value)||0,0,300);});
@@ -486,6 +668,10 @@ function collectTeams(){
 }
 
 // ---------- settings ----------
+// lanes for the match in position mi of week w: a lane set for that week, otherwise the league's usual lanes (rotated weekly if chosen)
+function lanesFor(c,w,mi,m){ if(m&&m.lanes) return m.lanes; const L=(c&&c.matchLanes||[]).filter(Boolean); if(!L.length) return "";
+  const n=Math.floor((c.teamsCount||2)/2), list=(c.matchLanes||[]).slice(0,n); if(!list.some(Boolean)) return "";
+  const i=c.rotateLanes?((mi+(w-1))%n):mi; return list[i]||""; }
 function settingsForm(c, isSetup){
   const n=(id,label,val,min,max,step=1)=>`<label class="f">${label}<input id="${id}" type="number" min="${min}" max="${max}" step="${step}" value="${val}" ${canWrite?"":"disabled"}></label>`;
   return `<div class="card sec"><h3>League</h3><div class="formgrid">
@@ -500,9 +686,52 @@ function settingsForm(c, isSetup){
    <div class="card sec"><h3>Points</h3><div class="formgrid">
     ${n("s_ppg","Points per game won",c.ptsPerGame,0,10,0.5)}${n("s_pser","Points for series",c.ptsSeries,0,10,0.5)}${n("s_abs","Absent: avg minus",c.absentPenalty,0,100)}${n("s_vac","Vacant score (scratch)",c.vacantScore??150,0,300)}</div>
     <p class="note">A vacant spot bowls the vacant score plus a handicap that brings it up to the ${c.hcpBasis} basis every game. Vacant scores count for the team but never for averages or high scores.</p></div>
+   <div class="card sec"><h3>Lanes</h3><div class="formgrid">
+    ${[...Array(Math.max(1,Math.floor((c.teamsCount||2)/2)))].map((_,i)=>`<label class="f">Match ${i+1} lanes<input id="s_lane${i}" value="${esc((c.matchLanes||[])[i]||"")}" placeholder="e.g. ${i*2+1}-${i*2+2}" ${canWrite?"":"disabled"}></label>`).join("")}
+    <label class="f" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="s_rotate" ${c.rotateLanes?"checked":""} ${canWrite?"":"disabled"}> Rotate lanes each week</label></div>
+    <p class="note">Match 1 is the first match listed for each week in Enter Scores. With rotation on, the matches move to the next set of lanes each week. Lanes can also be changed for a single week in Enter Scores, and the score sheet fills them in on league night.</p></div>
    <div class="row"><button class="btn" id="saveSettings" ${canWrite?"":"disabled"}>${isSetup?"Create league":"Save settings"}</button></div>`;
 }
-function renderSettings(){ $("#view").innerHTML=`<section class="sec"><h2>Settings</h2>${settingsForm(config,false)}</section>`; formula(); }
+// games bowled at the alley, counted by the score sheet (open bowling and league)
+async function loadCounts(){ const box=$("#gamesCount"); if(!box) return;
+  // league: every game in the league's records (any week, typed in or sent from the alley); absent and vacant spots aren't games bowled
+  const lg={}; for(const k in weeks){ const wk=weeks[k]; if(!wk) continue; const w=wk.week, day=wk.date||"", gm=wk.games||{};
+    for(const t of config.teams) for(const p of t.players){ if(isVac(p,w,gm)) continue; const e=gm[p.id]; if(!e||e.abs) continue;
+      const n=(e.g||[]).slice(0,config.gamesPerWeek).filter(v=>v!==""&&v!=null).length; if(n) lg[day]=(lg[day]||0)+n; } }
+  let open={}, note="";
+  if(srvOn()){ try{ const r=await srvFetch("/api/counts"); if(!r.ok) throw 0; ((await r.json()).rows||[]).filter(x=>x.kind==="open").forEach(x=>open[x.day]=(open[x.day]||0)+x.bowler); }
+    catch(_){ note=`<p class="note">Couldn't load open bowling from the league server, so only league games are shown.</p>`; } }
+  else note=`<p class="note">Connect to the league server on the Website tab to include open bowling.</p>`;
+  const t=todayLocal(), wkAgo=new Date(Date.now()-6*864e5).toISOString().slice(0,10), mon=t.slice(0,7), yr=t.slice(0,4);
+  const tot=(o,f)=>Object.entries(o).filter(([d])=>f(d)).reduce((a,[,n])=>a+n,0);
+  const per=[["Today",d=>d===t],["Last 7 days",d=>d>=wkAgo&&d<=t],["This month",d=>d.slice(0,7)===mon],["This year",d=>d.slice(0,4)===yr],["All time",()=>true]];
+  const months=[...new Set([...Object.keys(open),...Object.keys(lg)].filter(Boolean).map(d=>d.slice(0,7)))].sort().reverse().slice(0,12);
+  const mname=m=>new Date(m+"-15").toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const row=(l,f)=>{ const a=tot(open,f), b=tot(lg,f); return `<tr><td class="l">${l}</td><td>${N(a)}</td><td>${N(b)}</td><td class="num-strong">${N(a+b)}</td></tr>`; };
+  const head=`<thead><tr><th class="l"></th><th>Open bowling</th><th>League</th><th>Total games</th></tr></thead>`;
+  box.innerHTML=`<div class="tbl"><table>${head}<tbody>${per.map(([l,f])=>row(`<b>${l}</b>`,f)).join("")}</tbody></table></div>
+    ${months.length>1?`<h3>By month</h3><div class="tbl"><table>${head}<tbody>${months.map(m=>row(mname(m),d=>d.slice(0,7)===m)).join("")}</tbody></table></div>`:""}${note}`; }
+// League Bowlers PIN: the secretary sets it here; the server keeps it scrambled, so it can't be shown again
+async function loadPinStatus(){ const b=$("#pinStatus"); if(!b) return;
+  if(!srvOn()){ b.textContent="Connect to the league server on the Website tab to change the PIN."; return; }
+  try{ const r=await srvFetch("/api/pin"); if(r.status===404) throw new Error("old"); if(!r.ok) throw 0; const j=await r.json();
+    b.textContent=j.custom?`PIN last changed ${new Date(j.updated).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}.`:"Using the PIN set in Cloudflare when the league server was set up."; }
+  catch(e){ b.textContent=e&&e.message==="old"?"The league server needs the latest Worker code before the PIN can be changed here.":"Couldn't check the PIN on the league server."; } }
+async function savePin(){ const a=($("#pinNew").value||"").trim(), c=($("#pinAgain").value||"").trim();
+  if(!/^\d{4,8}$/.test(a)) return toast("The PIN must be 4 to 8 digits.");
+  if(a!==c) return toast("The two PINs don't match.");
+  if(!srvOn()) return toast("Connect to the league server first (Website tab).");
+  try{ const r=await srvFetch("/api/pin",{method:"PUT",body:JSON.stringify({pin:a})}); const j=await r.json().catch(()=>({}));
+    if(!r.ok) return toast(r.status===404?"The league server needs the latest Worker code first.":j.error||"Couldn't change the PIN.");
+    $("#pinNew").value=""; $("#pinAgain").value=""; toast("League Bowlers PIN changed."); loadPinStatus(); }
+  catch(_){ toast("Couldn't reach the league server. Try again."); } }
+function renderSettings(){ setTimeout(loadCounts,0); setTimeout(loadPinStatus,0); $("#view").innerHTML=`<section class="sec card"><h2>League Bowlers PIN</h2>
+  <p class="note">Scorers enter this PIN every time they open League Bowlers on the score sheet. For security it can't be shown, but you can set a new one any time. Change it when no league night is in progress: phones already scoring will need the new PIN before they can send again.</p>
+  <p class="note"><b id="pinStatus">Checking…</b></p>
+  <div class="formgrid"><label class="f">New PIN (4 to 8 digits)<input id="pinNew" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></label>
+  <label class="f">New PIN again<input id="pinAgain" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></label></div>
+  <div class="row"><button class="btn" id="pinSave" ${canWrite?"":"disabled"}>Change PIN</button></div></section>
+  <section class="sec card"><h2>Games Bowled</h2><p class="note">Every bowler's game counts once, so 5 bowlers bowling a game is 5 games. League games come from the league's records, including every past week and games typed in here. Open bowling is counted by the score sheet as games are finished, starting from when the counter went live. Only the secretary sees this.</p><div id="gamesCount"><p class="note">Loading…</p></div></section><section class="sec"><h2>Settings</h2>${settingsForm(config,false)}</section>`; formula(); }
 function renderSetup(){
   $("#lgMeta").textContent="New league";
   $("#view").innerHTML=canWrite?`<section class="sec"><h2>Set up your league</h2><p class="note">Pick the basics. You can rename teams and bowlers next, and change any of this later in Settings.</p>${settingsForm(DEFAULTS,true)}</section>
@@ -518,6 +747,7 @@ function readSettings(){
   const c={...(config||DEFAULTS), name:$("#s_name").value.trim()||"Bowling League", season:$("#s_season").value.trim(), teamsCount:clamp(g("s_teams"),2,40), playersPerTeam:clamp(g("s_ppt"),1,10),
     weeks:clamp(g("s_weeks"),1,60), gamesPerWeek:clamp(g("s_gpw"),1,5), hcpPct:clamp(g("s_pct"),0,100), hcpBasis:clamp(g("s_basis"),100,300),
     hcpMax:clamp(g("s_max"),0,300), ptsPerGame:clamp(g("s_ppg"),0,10), ptsSeries:clamp(g("s_pser"),0,10), absentPenalty:clamp(g("s_abs"),0,100), vacantScore:clamp(g("s_vac"),0,300)};
+  c.matchLanes=[...document.querySelectorAll('[id^="s_lane"]')].map(i=>i.value.trim().slice(0,20)); c.rotateLanes=!!($("#s_rotate")&&$("#s_rotate").checked);
   return normalize(c);
 }
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,Number.isFinite(v)?v:a));
@@ -551,16 +781,20 @@ function resultTable(X,Y,G,done,sx,sy){
   return `<div class="tbl"><table><thead><tr><th class="l">${esc(X.t.name)}</th><th>Hdcp</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th><th>Ser+Hdcp</th></tr></thead><tbody>
   ${X.rows.map(r=>`<tr class="${r.abs||r.vac?"abs":""}"><td class="l">${r.abs?`${esc(r.roster)} <span class="pill">absent · blind</span>`:r.sub?`${esc(r.name)} <span class="pill">sub for ${esc(r.roster)}</span>`:esc(r.name)}</td><td>${r.hcp}</td>
     ${r.gs.map(v=>`<td>${v??""}</td>`).join("")}<td class="num-strong">${ser(r)}</td><td class="num-strong">${serH(r)}</td></tr>`).join("")}
-  <tr class="sub-tot"><td class="l">Scratch</td><td></td>${X.scr.map(v=>`<td>${v??""}</td>`).join("")}<td>${sum(X.scr)}</td><td></td></tr>
-  <tr class="sub-tot"><td class="l">Handicap</td><td></td>${X.scr.map(()=>`<td>${X.hc}</td>`).join("")}<td>${X.hc*G}</td><td></td></tr>
-  <tr class="tot"><td class="l">Total</td><td></td>${X.tot.map((v,g)=>`<td${cls(v,Y.tot[g])}>${v??""}</td>`).join("")}<td${done?cls(sx,sy):""}>${done?sx:""}</td><td></td></tr>
+  <tr class="sub-tot"><td class="l">Scratch</td><td></td>${X.scr.map(v=>`<td>${N(v)}</td>`).join("")}<td>${N(sum(X.scr))}</td><td></td></tr>
+  <tr class="sub-tot"><td class="l">Handicap</td><td></td>${X.scr.map(()=>`<td>${X.hc}</td>`).join("")}<td>${N(X.hc*G)}</td><td></td></tr>
+  <tr class="tot"><td class="l">Total</td><td></td>${X.tot.map((v,g)=>`<td${cls(v,Y.tot[g])}>${N(v)}</td>`).join("")}<td${done?cls(sx,sy):""}>${done?N(sx):""}</td><td></td></tr>
   </tbody></table></div>`;
 }
+function bowlersOfWeek(w){ const S=compute(), W=S.weekly[w]; if(!W) return "";
+  return `<section class="sec botw"><h3>Bowlers of the Week</h3><div class="highs">${topList("High Game",W.sg)}${topList("High Series",W.ss)}${topList("Most Pins Over Average",W.poa,false,v=>"+"+v)}</div>
+  <p class="note">Scratch scores. Pins over average compares each bowler's games with the average they brought into the week.</p></section>`; }
 function weekResultsHtml(w){
   const G=config.gamesPerWeek, ms=weekDetail(w);
   if(!ms.length) return `<div class="card empty">No matches recorded for week ${w}.</div>`;
-  return ms.map(m=>`<article class="card match"><div class="match-head">
-    <div class="row"><b>${esc(m.A.t.name)}</b><span class="pill ${m.pa>m.pb?"win":m.pa<m.pb?"loss":""}">${fmt(m.pa)}</span><span class="vs">VS</span><span class="pill ${m.pb>m.pa?"win":m.pb<m.pa?"loss":""}">${fmt(m.pb)}</span><b>${esc(m.B.t.name)}</b></div>
+  return ms.map(m=>`<article class="card match" style="border-top:5px solid ${teamColor(m.A.t.id)}"><div class="match-head">
+    <div class="gpts">${[...Array(G)].map((_,g)=>{ const a=m.A.tot[g],b=m.B.tot[g]; if(a==null||b==null) return `<span class="gp">G${g+1} —</span>`; const win=a>b?m.A.t:b>a?m.B.t:null; return `<span class="gp" ${win?`style="--tc:${teamColor(win.id)}"`:""}>G${g+1} ${win?esc(win.name):"tie"}</span>`; }).join("")}</div>
+    <div class="row"><b>${chip(m.A.t.id)}${esc(m.A.t.name)}</b><span class="pill ${m.pa>m.pb?"win":m.pa<m.pb?"loss":""}">${fmt(m.pa)}</span><span class="vs">VS</span><span class="pill ${m.pb>m.pa?"win":m.pb<m.pa?"loss":""}">${fmt(m.pb)}</span><b>${chip(m.B.t.id)}${esc(m.B.t.name)}</b></div>
     ${m.done?"":'<span class="pill">in progress</span>'}</div>
     <div class="grid2">${resultTable(m.A,m.B,G,m.done,m.sa,m.sb)}${resultTable(m.B,m.A,G,m.done,m.sb,m.sa)}</div></article>`).join("");
 }
@@ -568,7 +802,7 @@ function resultsView(S){
   const wks=S.weeksBowled; if(resultsWeek==null||!wks.includes(resultsWeek)) resultsWeek=wks[wks.length-1]??null;
   if(!resultsWeek) return `<section class="sec"><h2>Weekly Results</h2><div class="card empty">No scores yet. Open <b>Enter Scores</b> to record week 1.</div></section>`;
   return `<section class="sec"><div class="row"><h2>Weekly Results</h2><select id="resw" aria-label="Week">${wks.map(w=>`<option value="${w}" ${w===resultsWeek?"selected":""}>Week ${w}${weeks[w]?.date?" · "+esc(weeks[w].date):""}</option>`).join("")}</select></div>
-  <p class="note">Green totals won that game. Handicaps are each bowler's handicap entering the week.</p>${weekResultsHtml(resultsWeek)}</section>`;
+  <p class="note">Green totals won that game. Handicaps are each bowler's handicap entering the week.</p>${weekResultsHtml(resultsWeek)}${bowlersOfWeek(resultsWeek)}</section>`;
 }
 
 // ---------- PDF reports (built in, no outside libraries) ----------
@@ -763,7 +997,7 @@ function standingsSheetDoc(w){
   y=ptab(0,y,cw,[{label:"Team"},...gc(),{label:"Total",w:30,align:"right"},{label:"Won",w:24,align:"right"},{label:"",w:22,align:"center"},{label:"Team"},...gc(),{label:"Total",w:30,align:"right"},{label:"Won",w:24,align:"right"}],
     md.map(m=>[...mrow(m.A,m.pa,m.done?m.sa:""),{v:"vs",align:"center",color:LG},...mrow(m.B,m.pb,m.done?m.sb:"")]))+2;
   if(w<config.weeks){ const nm=((weeks[w+1]?.matchups)||roundRobin(config.teamsCount,w)).filter(x=>x.a&&x.b);
-    doc.text(0,y+7,`Week ${w+1}:  `+nm.map(x=>`${tnum(x.a)}-${tname(x.a)} vs ${tnum(x.b)}-${tname(x.b)}`).join("   ·   "),{size:6.8,color:LG}); y+=12; }
+    doc.text(0,y+7,`Next up, week ${w+1}:  `+nm.map((x,i)=>`${tname(x.a)} vs ${tname(x.b)}${lanesFor(config,w+1,i,x)?" (lanes "+lanesFor(config,w+1,i,x)+")":""}`).join("   ·   "),{size:6.8,color:LG}); y+=12; }
   y+=4;
   // rosters, two teams across
   y=head(y,"Team Rosters");
@@ -988,12 +1222,11 @@ async function ghPut(file,b64content,msg,branch){
 }
 async function ghExists(file,branch){ const g=await gh(`/contents/${file}?ref=${encodeURIComponent(branch)}`); return g.ok; }
 const ICON_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">  <defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2a6fbf\"/><stop offset=\"1\" stop-color=\"#16467f\"/></linearGradient></defs>  <rect width=\"512\" height=\"512\" fill=\"url(#g)\"/>  <g transform=\"translate(-22 18) scale(.86) translate(41 0)\"><clipPath id=\"pc\"><path d=\"M256 70 C300 70 312 110 306 150 C300 185 284 200 284 215 C284 240 336 270 340 340 C344 400 316 440 300 455 L212 455 C196 440 168 400 172 340 C176 270 228 240 228 215 C228 200 212 185 206 150 C200 110 212 70 256 70 Z\"/></clipPath><path d=\"M256 70 C300 70 312 110 306 150 C300 185 284 200 284 215 C284 240 336 270 340 340 C344 400 316 440 300 455 L212 455 C196 440 168 400 172 340 C176 270 228 240 228 215 C228 200 212 185 206 150 C200 110 212 70 256 70 Z\" fill=\"#ffffff\"/>  <g clip-path=\"url(#pc)\" fill=\"#c4313b\"><rect x=\"150\" y=\"178\" width=\"220\" height=\"14\"/><rect x=\"150\" y=\"202\" width=\"220\" height=\"14\"/></g></g>  <circle cx=\"330\" cy=\"350\" r=\"92\" fill=\"#16467f\"/><circle cx=\"330\" cy=\"350\" r=\"82\" fill=\"#15212c\"/>  <circle cx=\"307.04\" cy=\"318.84\" r=\"9.02\" fill=\"#2a6fbf\"/><circle cx=\"331.64\" cy=\"309\" r=\"9.02\" fill=\"#2a6fbf\"/><circle cx=\"325.9\" cy=\"340.16\" r=\"10.66\" fill=\"#2a6fbf\"/>  <ellipse cx=\"358.7\" cy=\"321.3\" rx=\"16.400000000000002\" ry=\"8.200000000000001\" fill=\"#fff\" opacity=\".18\" transform=\"rotate(-35 358.7 321.3)\"/></svg>";
-const SW_JS=`const C="league-secretary-v2";
-self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting();});
+const SW_JS=`const C="league-secretary-v1";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["app.html","manifest.webmanifest","icon-192.png","icon-512.png"])).catch(()=>{}));});
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));}return res;}).catch(()=>caches.match(r,{ignoreSearch:true})));});
+e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));}return res;}).catch(()=>caches.match(r,{ignoreSearch:true})));});
 `;
 function iconPng(size,mask){
   return new Promise((res,rej)=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"); c.width=c.height=size;
@@ -1028,7 +1261,7 @@ async function ghPublish(){
     if(last){ setWebStatus("Publishing printable recap…"); const pb=recapPdfDoc(last).bytes(); let bin=""; for(let i=0;i<pb.length;i+=0x8000) bin+=String.fromCharCode(...pb.subarray(i,i+0x8000)); await ghPut("recap.pdf",btoa(bin),`Week ${last} recap`,br);
       setWebStatus("Publishing standings sheet…"); const sb=standingsSheetDoc(last).bytes(); let bin2=""; for(let i=0;i<sb.length;i+=0x8000) bin2+=String.fromCharCode(...sb.subarray(i,i+0x8000)); await ghPut("standings.pdf",btoa(bin2),`Week ${last} standings sheet`,br); }
     setWebStatus("Saving online backup…"); await ghPut("league-backup.json",b64(backupData()),`Backup ${stamp}`,br);
-    if(s.pwa!==3){ setWebStatus("Setting up the installable app…");
+    if(s.pwa!==2){ setWebStatus("Setting up the installable app…");
       const man={id:"app.html",name:"League Secretary",short_name:"League",description:"Bowling league scores, averages and handicaps",start_url:"app.html",scope:"./",display:"standalone",
         orientation:"any",background_color:"#1d5aa0",theme_color:"#1d5aa0",
         icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},{src:"icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},
@@ -1038,7 +1271,7 @@ async function ghPublish(){
       if(!await ghExists("icon-192.png",br)) await ghPut("icon-192.png",await iconPng(192),"App icon",br);
       if(!await ghExists("icon-512.png",br)) await ghPut("icon-512.png",await iconPng(512),"App icon",br);
       await ghPut("icon-maskable-512.png",await iconPng(512,true),"App icon for Android",br);
-      s.pwa=3; s.iconsDone=true; }
+      s.pwa=2; s.iconsDone=true; }
     s.lastPublished=new Date().toISOString(); ghStore(s);
     toast("Published. The website updates in about a minute."); render();
   }catch(e){ setWebStatus(e.message||"Publishing stopped. Try again.",true); }
@@ -1072,9 +1305,9 @@ function publicPage(){
   const panels={
     standings:`<h2 class="vh">Standings</h2>${standings(S)}`,
     results:wks.length?`<section class="sec"><div class="row"><h2>Weekly Results</h2>${weekSelect("selR")}</div><p class="note">Green totals won that game. Handicaps are each bowler's handicap entering the week.</p>
-      ${wks.map(w=>`<div class="sec" data-group="selR" data-w="${w}" ${w===last?"":"hidden"}>${weekResultsHtml(w)}</div>`).join("")}</section>`:none,
+      ${wks.map(w=>`<div class="sec" data-group="selR" data-w="${w}" ${w===last?"":"hidden"}>${weekResultsHtml(w)}${bowlersOfWeek(w)}</div>`).join("")}</section>`:none,
     averages:bowlers(S),
-    highs:`<section class="sec"><h2>Season Highs</h2><h3>Individual</h3><div class="highs">${ind(S.season,1)}</div><h3>Team</h3><div class="highs">${tm(S.season,1)}</div></section>
+    highs:`<section class="sec"><h2>Season Highs</h2><h3>Individual</h3><div class="highs">${ind(S.season,1)}</div><h3>Team</h3><div class="highs">${tm(S.season,1)}</div></section>${strikeBoards(S)}
       ${wks.length?`<section class="sec"><div class="row"><h2>Weekly Highs</h2>${weekSelect("selH")}</div>
       ${wks.map(w=>`<div class="sec" data-group="selH" data-w="${w}" ${w===last?"":"hidden"}><h3>Individual</h3><div class="highs">${ind(S.weekly[w])}</div><h3>Team</h3><div class="highs">${tm(S.weekly[w])}</div></div>`).join("")}
       <p class="note">Each bowler or team appears once per list. Individual series counts only bowlers who bowled every game; blind scores are left out.</p></section>`:""}`,
@@ -1092,6 +1325,8 @@ nav.tabs a.rc-link{margin-left:auto}
 <header class="band"><div class="wrap"><div class="brand"><h1 class="crest"><span class="wl">${esc(`Welcome to the ${config.season||""}`.trim())}</span><span class="logo">${document.querySelector(".logo").innerHTML}</span><span class="bl">Bowling League</span></h1><span class="meta">${esc(meta)}</span></div>
 <nav class="tabs" role="tablist">${Object.keys(names).map((k,i)=>`<button role="tab" data-tab="${k}" aria-selected="${i===0}">${names[k]}</button>`).join("")}${last?'<a class="rc-link" href="standings.pdf">Standings Sheet (PDF)</a><a href="recap.pdf">Recap (PDF)</a>':""}</nav></div></header>
 <main><div class="wrap">${Object.keys(panels).map((k,i)=>`<div class="sec" role="tabpanel" data-panel="${k}" ${i===0?"":"hidden"}>${panels[k]}</div>`).join("")}
+${Object.keys(S.players).filter(id=>!S.players[id].vacant).map(id=>`<template id="bp-${id}">${bowlerPage(S,id)}</template>`).join("")}
+<div id="bpOverlay" class="bpover" hidden><div class="bpbox" role="dialog" aria-modal="true" aria-label="Bowler"><button class="bpclose" aria-label="Close">×</button><div class="bpbody"></div></div></div>
 <p class="note">Updated ${esc(new Date().toLocaleString([], {dateStyle:"medium",timeStyle:"short"}))}. Add this page to your home screen: in Chrome tap ⋮ then Install app; on iPhone tap Share then Add to Home Screen.</p></div></main>
 <script>
 (function(){
@@ -1101,6 +1336,10 @@ nav.tabs a.rc-link{margin-left:auto}
   tabs.forEach(function(b){ b.addEventListener("click",function(){ var k=b.getAttribute("data-tab"); show(k); history.replaceState(null,"","#"+k); window.scrollTo(0,0); }); });
   document.querySelectorAll("select.wsel").forEach(function(s){ s.addEventListener("change",function(){
     document.querySelectorAll('[data-group="'+s.id+'"]').forEach(function(d){ d.hidden=d.getAttribute("data-w")!==s.value; }); }); });
+  var bo=document.getElementById("bpOverlay");
+  document.addEventListener("click",function(e){ var b=e.target.closest(".blink"); if(b){ var t=document.getElementById("bp-"+b.getAttribute("data-pid")); if(t){ bo.querySelector(".bpbody").innerHTML=t.innerHTML; bo.hidden=false; } return; }
+    if(e.target===bo||e.target.closest(".bpclose")) bo.hidden=true; });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") bo.hidden=true; });
   show((location.hash||"#standings").slice(1));
   window.addEventListener("hashchange",function(){ show(location.hash.slice(1)); });
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
@@ -1118,6 +1357,7 @@ function renderWeb(){
    :`<div class="banner">Connect your GitHub account below to publish standings for your bowlers. Follow the setup steps once.</div>`}
   <p id="ghStatus" class="note" role="status"></p>
   <div class="grid2">
+   ${srvCard()}
    <div class="card sec"><h3>GitHub connection</h3><div class="formgrid">
     <label class="f">GitHub username<input id="ghOwner" autocomplete="off" autocapitalize="off" value="${esc(s.owner||"")}"></label>
     <label class="f">Repository name<input id="ghRepo" autocomplete="off" autocapitalize="off" value="${esc(s.repo||"league")}"></label>
@@ -1146,8 +1386,22 @@ async function saveConfig(c,msg){
   try{ await db.doc("league/config").set(c); toast(msg); }
   catch(e){ toast("Couldn't save. You may not have edit access, or the connection dropped. Try again."); }
 }
+const markP=pid=>{ if(draft){ (draft._p||(draft._p=new Set())).add(pid); } };
 async function saveWeek(){
   for(const inp of document.querySelectorAll("input.g.bad")){ inp.focus(); return toast("Scores must be whole numbers from 0 to 300."); }
+  // connected to the server: send only the bowlers changed here, so scores the phones sent meanwhile are kept
+  if(srvOn()){
+    const set={}; for(const pid of (draft._p||[])){ const e=draft.games[pid];
+      set[pid]=(e&&(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)))?{abs:!!e.abs,sub:(!e.abs&&e.sub)||null,g:(e.g||[]).map(v=>v===""||v==null?null:Number(v))}:null; }
+    const isNew=!weeks[entryWeek], body={set};
+    if(draft._date||isNew) body.date=draft.date||"";
+    if(draft._match||isNew) body.matchups=draft.matchups;
+    try{ const r=await srvFetch("/api/week/"+entryWeek,{method:"PATCH",body:JSON.stringify(body)});
+      if(!r.ok){ srvState=r.status===401?"badpw":srvState; const j=await r.json().catch(()=>({})); throw new Error(j.error||r.status); }
+      draftDirty=false; draft=null; toast(`Week ${entryWeek} saved.`); srvRev=null; await srvPull(true); render(); }
+    catch(e){ toast(/404|405/.test(String(e.message))?"The league server needs the latest Worker code before saving here. See the setup guide.":"Couldn't save the week. Check the connection and try again."); }
+    return;
+  }
   const games={}; for(const pid in draft.games){const e=draft.games[pid]; if(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)) games[pid]={abs:!!e.abs,sub:(!e.abs&&e.sub)||null,g:(e.g||[]).map(v=>v===""||v==null?null:Number(v))};}
   const body={week:entryWeek,date:draft.date||"",matchups:draft.matchups,games,updatedAt:new Date().toISOString()};
   try{ await db.doc("weeks/w"+String(entryWeek).padStart(2,"0")).set(body); draftDirty=false; toast(`Week ${entryWeek} saved.`); }
@@ -1155,12 +1409,19 @@ async function saveWeek(){
 }
 
 // ---------- events ----------
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]"); if(!b) return; if(b.dataset.tab!=="teams") teamsEdit=false; tab=b.dataset.tab; render();});
+function secMenu(open){ const L=$("#secList"), b=$("#secBtn"); if(open){ const r=b.getBoundingClientRect(); L.style.top=(r.bottom+4)+"px"; L.style.left=Math.max(8,Math.min(r.left,window.innerWidth-L.offsetWidth-8||r.left))+"px"; } L.hidden=!open; b.setAttribute("aria-expanded",open?"true":"false"); if(open) L.style.left=Math.max(8,Math.min(r2(b).left,window.innerWidth-L.offsetWidth-8))+"px"; }
+const r2=el=>el.getBoundingClientRect();
+$("#secBtn").addEventListener("click",e=>{ e.stopPropagation(); secMenu($("#secList").hidden); });
+document.addEventListener("click",e=>{ if(!$("#secList").hidden&&!e.target.closest("#secList,#secBtn")) secMenu(false); });
+window.addEventListener("scroll",()=>{ if(!$("#secList").hidden) secMenu(false); },{passive:true});
+const pickTab=e=>{const b=e.target.closest("button[data-tab]"); if(!b) return; if(b.dataset.tab!=="teams") teamsEdit=false; tab=b.dataset.tab; secMenu(false); render(); window.scrollTo(0,0);};
+$("#tabs").addEventListener("click",pickTab); $("#secList").addEventListener("click",pickTab);
 document.addEventListener("input",e=>{
   const t=e.target;
   if(t.matches("input.g[data-p]")){ const v=t.value.trim(); const ok=v===""||(/^\d{1,3}$/.test(v)&&+v<=300); t.classList.toggle("bad",!ok);
-    const e2=draft.games[t.dataset.p]||(draft.games[t.dataset.p]={g:[]}); e2.g=e2.g||[]; e2.g[+t.dataset.g]=ok&&v!==""?+v:null; draftDirty=true; updateTotals(); }
-  else if(t.id==="edate"){ draft.date=t.value; draftDirty=true; }
+    const e2=draft.games[t.dataset.p]||(draft.games[t.dataset.p]={g:[]}); e2.g=e2.g||[]; e2.g[+t.dataset.g]=ok&&v!==""?+v:null; markP(t.dataset.p); draftDirty=true; updateTotals(); }
+  else if(t.id==="edate"){ draft.date=t.value; draft._date=true; draftDirty=true; }
+  else if(t.dataset.ml!==undefined){ const m=draft.matchups[+t.dataset.ml]; if(m){ const v=t.value.trim().slice(0,20); if(v) m.lanes=v; else delete m.lanes; draft._match=true; draftDirty=true; } }
   else if(t.id==="s_pct"||t.id==="s_basis") formula();
 });
 document.addEventListener("change",e=>{
@@ -1168,20 +1429,18 @@ document.addEventListener("change",e=>{
   if(t.id==="ew"){ entryWeek=+t.value; draft=null; render(); }
   else if(t.id==="hw"){ highsWeek=+t.value; render(); }
   else if(t.id==="resw"){ resultsWeek=+t.value; render(); }
-  else if(t.id&&t.id.startsWith("pv_")){ const pid=t.id.slice(3), sw=$("#ps_"+pid), n=rawGames(pid);
-    if(t.checked&&n>0&&!t.dataset.ok){ t.checked=false; vacWarn(t,pid,n); return; }
-    delete t.dataset.ok;
-    if(sw){ sw.disabled=t.checked; if(t.checked) sw.value=""; else if(!sw.value&&n===0){ const S=compute(); const nx=(S.weeksBowled[S.weeksBowled.length-1]||0)+1; if(nx>1) sw.value=nx; } } }
+  else if(t.id&&t.id.startsWith("pv_")){ const sw=$("#ps_"+t.id.slice(3)); if(sw){ sw.disabled=t.checked; if(t.checked) sw.value=""; else if(!sw.value){ const S=compute(); const nx=(S.weeksBowled[S.weeksBowled.length-1]||0)+1; if(nx>1) sw.value=nx; } } }
   else if(t.id==="rw"){ recapWeek=+t.value; render(); }
   else if(t.id==="restoreFile"&&t.files?.[0]){
     t.files[0].text().then(txt=>{ let b; try{ b=JSON.parse(txt); }catch(_){ b=null; }
       if(!b||!b.config||!Array.isArray(b.config.teams)||!Array.isArray(b.weeks)) return toast("That file isn't a League Secretary backup.");
       askRestore(b); t.value="";
     }); }
-  else if(t.dataset.abs){ const e2=draft.games[t.dataset.abs]||(draft.games[t.dataset.abs]={g:[]}); e2.abs=t.checked; if(t.checked) e2.sub=null; draftDirty=true; render(); }
-  else if(t.dataset.sub!==undefined){ const e2=draft.games[t.dataset.sub]||(draft.games[t.dataset.sub]={g:[]}); e2.sub=t.value||null; draftDirty=true; render(); }
-  else if(t.dataset.m){ draft.matchups[+t.dataset.m][t.dataset.side]=t.value; draftDirty=true; render(); }
+  else if(t.dataset.abs){ const e2=draft.games[t.dataset.abs]||(draft.games[t.dataset.abs]={g:[]}); e2.abs=t.checked; if(t.checked) e2.sub=null; markP(t.dataset.abs); draftDirty=true; render(); }
+  else if(t.dataset.sub!==undefined){ const e2=draft.games[t.dataset.sub]||(draft.games[t.dataset.sub]={g:[]}); e2.sub=t.value||null; markP(t.dataset.sub); draftDirty=true; render(); }
+  else if(t.dataset.m){ draft.matchups[+t.dataset.m][t.dataset.side]=t.value; draft._match=true; draftDirty=true; render(); }
 });
+document.addEventListener("click",e=>{ const b=e.target.closest(".blink"); if(b&&!b.closest(".bpover")){ e.preventDefault(); openBowler(b.dataset.pid); } });
 document.addEventListener("click",async e=>{
   const t=e.target.closest("button"); if(!t) return;
   if(t.id==="saveWeek") saveWeek();
@@ -1199,6 +1458,9 @@ document.addEventListener("click",async e=>{
   else if(t.id==="ghSave") ghSaveSettings();
   else if(t.id==="ghPublish") ghPublish();
   else if(t.id==="ghRestore") ghRestore();
+  else if(t.id==="svSave") srvConnect();
+  else if(t.id==="pinSave") savePin();
+  else if(t.id==="svForget"){ srvSet({}); srvState=""; srvRev=null; toast("This device is disconnected from the server. The league stays on this device."); render(); }
   else if(t.id==="ghForget"){ const x=ghSettings(); delete x.token; ghStore(x); toast("Token removed from this device."); render(); }
   else if(t.dataset.pdf) exportPdf(t.dataset.pdf);
   else if(t.dataset.print) printReport(t.dataset.print);
@@ -1206,8 +1468,6 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.rep){ reportView=t.dataset.rep; render(); }
   else if(t.id==="editTeams"){ teamsEdit=true; render(); }
   else if(t.id==="doneTeams"){ teamsEdit=false; render(); }
-  else if(t.dataset.vacyes){ const cb=$("#pv_"+t.dataset.vacyes); t.closest("tr").remove(); if(cb){ cb.dataset.ok="1"; cb.checked=true; cb.dispatchEvent(new Event("change",{bubbles:true})); } }
-  else if(t.dataset.vacno){ t.closest("tr").remove(); }
   else if(t.id==="saveTeams"){ await saveConfig(collectTeams(),"Teams saved."); }
   else if(t.id==="addSub"){ const c=collectTeams(); c.subs.push({id:"s"+Date.now().toString(36),name:`Sub ${c.subs.length+1}`,startAvg:0}); await saveConfig(c,"Sub added. Rename them below."); }
   else if(t.dataset.mv){ const [tid,j,d]=t.dataset.mv.split("|"); const c=collectTeams(); const ps=c.teams.find(x=>x.id===tid).players; const i=+j, k=i+Number(d);
@@ -1226,21 +1486,76 @@ function notify(){ setTimeout(()=>{ listeners.doc&&listeners.doc(docSnap()); lis
 function persist(){ try{ localStorage.setItem(LS,JSON.stringify(store)); }catch(e){ toast("Couldn't save on this device. Download a backup now."); throw e; } }
 const local={
   doc(path){ const [c,id]=path.split("/"); return {
-    async set(d){ if(c==="league") store.config=clone(d); else store.weeks[id]=clone(d); persist(); notify(); },
-    async delete(){ if(c==="league") store.config=null; else delete store.weeks[id]; persist(); notify(); },
+    async set(d){ if(srvOn()) await srvWrite("PUT",path,d); if(c==="league") store.config=clone(d); else store.weeks[id]=clone(d); persist(); notify(); },
+    async delete(){ if(srvOn()) await srvWrite("DELETE",path); if(c==="league") store.config=null; else delete store.weeks[id]; persist(); notify(); },
     onSnapshot(next){ listeners.doc=next; next(docSnap()); return ()=>{}; } }; },
   collection(){ return { onSnapshot(next){ listeners.col=next; next(colSnap()); return ()=>{}; } }; }
 };
 window.addEventListener("storage",e=>{ if(e.key===LS){ store=loadStore(); notify(); } });
+// ---------- league server (Cloudflare) ----------
+const SK="leagueSecretary.server.v1";
+function srvGet(){ try{ return JSON.parse(localStorage.getItem(SK))||{}; }catch(_){ return {}; } }
+function srvSet(x){ try{ localStorage.setItem(SK,JSON.stringify(x)); }catch(_){} }
+const srvOn=()=>{ const x=srvGet(); return !!(x.url&&x.pw); };
+function srvFetch(path,opts={}){ const x=srvGet();
+  return fetch(x.url+path,{...opts,cache:"no-store",headers:{Authorization:"Bearer "+x.pw,...(opts.body?{"Content-Type":"application/json"}:{})}}); }
+async function srvWrite(method,path,body){ const r=await srvFetch("/api/doc/"+path,{method,body:body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok){ srvState=r.status===401?"badpw":"offline"; throw new Error("server "+r.status); } }
+let srvRev=null, srvState="";
+// check the server every few seconds so scores sent from the alley show up here
+async function srvPull(force){
+  if(!srvOn()) return;
+  const a=document.activeElement;
+  if(!force&&tab!=="scores"&&a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;   // don't redraw while someone is typing
+  try{ const r=await fetch(srvGet().url+"/api/league",{cache:"no-store"}); if(!r.ok) throw 0; const j=await r.json();
+    const was=srvState; srvState="ok"; if(was&&was!=="ok"&&tab==="web") render();
+    if(j.rev===srvRev&&!force) return; srvRev=j.rev;
+    if(!j.config) return;
+    const cfgChanged=JSON.stringify(j.config)!==JSON.stringify(store.config);
+    store={config:j.config,weeks:Object.fromEntries((j.weeks||[]).map(w=>["w"+String(w.week).padStart(2,"0"),w]))};
+    try{ localStorage.setItem(LS,JSON.stringify(store)); }catch(_){}
+    setTimeout(()=>{ if(cfgChanged&&listeners.doc) listeners.doc(docSnap()); listeners.col&&listeners.col(colSnap()); },0);
+  }catch(_){ const was=srvState; srvState="offline"; if(was!=="offline"&&tab==="web") render(); }
+}
+setInterval(()=>{ if(document.visibilityState==="visible") srvPull(); },5000);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") srvPull(); });
+function srvCard(){ const x=srvGet(), on=srvOn();
+  const st=!on?"Not connected. The league is saved only on this device."
+    :srvState==="offline"?"Connected, but the server can't be reached right now. Saving won't work until it's back."
+    :srvState==="badpw"?"The server didn't accept the saved password. Enter it again and tap Update connection."
+    :"Connected. The league is saved on the server, and scores sent from the score sheets appear in Enter Scores automatically.";
+  return `<div class="card sec"><h3>League server</h3><p class="note"><b>${st}</b></p><div class="formgrid">
+    <label class="f" style="grid-column:1/-1">Server address<input id="svUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://fi-league.your-name.workers.dev" value="${esc(x.url||"")}"></label>
+    <label class="f" style="grid-column:1/-1">Secretary password<input id="svPw" type="password" autocomplete="off" placeholder="${x.pw?"Saved. Type a new one to replace it.":""}"></label></div>
+    <div class="row"><button class="btn ${on?"ghost":""}" id="svSave">${on?"Update connection":"Connect"}</button>${on?'<button class="btn danger" id="svForget">Disconnect this device</button>':""}</div>
+    <p class="note">The password is kept only on this device. Score sheets use the league PIN instead, which can only add scores for the match being bowled that night.</p></div>`; }
+async function srvConnect(){
+  const url=($("#svUrl").value||"").trim().replace(/\/+$/,""), old=srvGet(), pw=$("#svPw").value||old.pw;
+  if(!/^https?:\/\/\S+$/.test(url)) return toast("Enter the server address, starting with https://");
+  if(!pw) return toast("Enter the secretary password.");
+  let r; try{ r=await fetch(url+"/api/auth/secretary",{headers:{Authorization:"Bearer "+pw},cache:"no-store"}); }catch(_){ return toast("Couldn't reach the server. Check the address."); }
+  if(r.status===401) return toast("That password isn't right.");
+  if(r.status===429) return toast("Too many wrong tries. Wait 15 minutes.");
+  if(!r.ok){ const j=await r.json().catch(()=>({})); return toast(j.error||`The server isn't set up correctly (${r.status}).`); }
+  srvSet({url,pw}); srvState="ok";
+  let j; try{ j=await (await fetch(url+"/api/league",{cache:"no-store"})).json(); }catch(_){ j={}; }
+  if(!j.config&&store.config){
+    const u=await srvFetch("/api/import",{method:"PUT",body:JSON.stringify({config:store.config,weeks:Object.values(store.weeks)})});
+    if(!u.ok) return toast("Connected, but copying the league to the server failed. Tap Connect again.");
+    toast("Connected. Your league is now saved on the server.");
+  } else toast(j.config?"Connected. Loaded the league from the server.":"Connected.");
+  srvRev=null; await srvPull(true); render();
+}
+
 function start(){
-  db=local; canWrite=true;
+  db=local; canWrite=true; srvPull(true);
   try{ navigator.storage?.persist?.().catch(()=>{}); }catch(_){}
   db.doc("league/config").onSnapshot(s=>{ loaded.config=true; config=s.exists?normalize(s.data()):null; if(tab!=="scores"||!draftDirty) render(); });
   db.collection("weeks").onSnapshot(s=>{ const w={}; s.docs.forEach(d=>{const x=d.data(); if(x&&x.week) w[x.week]=x;}); weeks=w; loaded.weeks=true;
     if(tab==="scores"&&draftDirty) return; if(tab==="scores") draft=null; render(); });
 }
 start();
-if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 </body></html>
