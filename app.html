@@ -74,6 +74,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 input.g{width:3.6em;text-align:center;padding:6px 2px;font-variant-numeric:tabular-nums}
 input.g.bad{border-color:var(--pin)}
 input.g.blg{border-style:dashed;border-color:var(--maple)}
+.tonight .tnMatch{border-top:1px solid var(--line);padding-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 16px}
+.tonight .tn{margin:0 0 6px;font-size:.92rem;line-height:1.5}
+.pill.new{background:color-mix(in srgb,var(--maple) 30%,transparent);color:var(--ink)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--lane)}
 .btn{font:600 .9rem var(--body);border-radius:8px;padding:9px 16px;border:1px solid var(--lane);background:var(--lane);color:var(--lane-ink);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--lane)}
@@ -546,6 +549,7 @@ function renderEntry(S){
    <div class="row" id="saveRow"><button class="btn" id="saveWeek" ${dis}>Save week ${entryWeek}</button>${weeks[entryWeek]?`<button class="btn danger" id="clearWeek" ${dis}>Clear week</button>`:""}</div></div>
    <p class="note">Handicaps shown are based on averages entering this week. Tick <b>Abs</b> (next to the name) for an absent bowler: the team gets a blind score of average − ${config.absentPenalty} each game. Vacant spots score ${VAC().score} + ${VAC().hcp} handicap = ${config.hcpBasis} each game. A bowler without 3 games yet gets an average and handicap as soon as their 3rd game is entered, and it counts for that week. Match points update as you type.</p>
   </section>
+  ${tonightBox(entryWeek)}
   ${draft.matchups.map((m,mi)=>`<section class="card match"><div class="match-head">
     <div class="row"><select data-m="${mi}" data-side="a" ${dis} aria-label="Home team">${teamOpts(m.a)}</select><span class="vs">VS</span><select data-m="${mi}" data-side="b" ${dis} aria-label="Away team">${teamOpts(m.b)}</select></div>
     <label class="row small" style="gap:6px">Lanes<input data-ml="${mi}" ${dis} style="width:6em" value="${esc(m.lanes||"")}" placeholder="${esc(lanesFor(config,entryWeek,mi,null)||"—")}" aria-label="Lanes for this match"></label>
@@ -562,6 +566,31 @@ function nameCell(p,e,dis){
 const todayLocal=()=>{ const d=new Date(); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
 const weekHasScores=wk=>!!wk&&Object.values(wk.games||{}).some(e=>e&&(e.abs||e.sub||(e.g||[]).some(v=>v!==""&&v!=null)||(e.live||[]).some(Boolean)));
 // a week being bowled today, otherwise the week after the last one bowled
+// Tonight: each team's lineup as the score sheets reported it, new subs, late arrivals, and when each phone last sent
+const tnSeen={};
+function tonightBox(w){ const wk=weeks[w]; if(!wk) return "";
+  const gm=wk.games||{}, phone=Object.values(gm).some(e=>e&&!e.sec);
+  if(!phone&&wk.date!==todayLocal()) return "";
+  const before=new Set(); for(const k in weeks){ if(Number(k)>=w) continue; for(const e of Object.values((weeks[k]||{}).games||{})) if(e&&!e.abs&&e.sub) before.add(e.sub); }
+  const subName=id=>(config.subs.find(x=>x.id===id)||{}).name||"Sub";
+  const line=t=>{ const ents=t.players.map(p=>gm[p.id]).filter(Boolean);
+    const key=w+":"+t.id, sig=JSON.stringify(ents), seen=tnSeen[key];
+    if(!seen) tnSeen[key]={sig,at:null}; else if(seen.sig!==sig){ seen.sig=sig; seen.at=new Date(); }
+    const at=tnSeen[key].at;
+    if(!ents.length) return `<p class="tn"><b>${esc(t.name)}</b> <span class="muted">· no scores from a phone yet</span></p>`;
+    const here=[], out=[];
+    t.players.forEach(p=>{ const e=gm[p.id], vac=isVac(p,w,gm), spot=isVacSlot(p,w);
+      if(e&&!e.abs&&e.sub){ const late=Array.isArray(e.bl)&&e.bl.some(Boolean)?` <span class="pill">late · blind in G${e.bl.map((v,i)=>v?i+1:0).filter(Boolean).join(", G")}</span>`:"";
+        here.push(`${esc(subName(e.sub))}${before.has(e.sub)?"":' <span class="pill new">new</span>'} ${spot?"in vacant spot":"for "+esc(p.name)}${late}`); return; }
+      if(vac){ out.push("vacant spot"); return; }
+      if(e&&e.abs){ out.push(esc(p.name)+" absent"); return; }
+      const late=e&&Array.isArray(e.bl)&&e.bl.some(Boolean)?` <span class="pill">late · blind in G${e.bl.map((v,i)=>v?i+1:0).filter(Boolean).join(", G")}</span>`:"";
+      here.push(esc(p.name)+late); });
+    const src=ents.some(e=>!e.sec)?`phone${at?" · updated "+at.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):""}`:"entered here";
+    return `<p class="tn"><b>${esc(t.name)}</b> <span class="muted small">(${src})</span><br>${here.join(", ")||"nobody bowling"}${out.length?` <span class="muted">· ${out.join(", ")}</span>`:""}</p>`; };
+  const ms=(wk.matchups||[]).map(m=>[m.a,m.b].map(id=>config.teams.find(t=>t.id===id)).filter(Boolean));
+  return `<section class="card sec tonight"><h3 style="margin:0">Tonight · Week ${w}</h3>${ms.map(pair=>`<div class="tnMatch">${pair.map(line).join("")}</div>`).join("")}
+    <p class="note" style="margin:0">From the score sheets. <span class="pill new">new</span> = a sub added tonight: check the spelling and add an average in Teams if you have one.</p></section>`; }
 function tonightWeek(S){ const t=todayLocal();
   const tonight=Object.values(weeks).filter(w=>w&&w.date===t&&weekHasScores(w)).map(w=>w.week);
   if(tonight.length) return Math.max(...tonight);
