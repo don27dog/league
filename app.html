@@ -89,6 +89,17 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--lane)}
 .vs{color:var(--pin);font-family:var(--display);font-weight:800;padding:0 6px}
 tr.tot td{font-weight:700;background:var(--soft)}
 tr.abs td{color:var(--muted)}
+.grid2.entrygrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
+.match .entrygrid .tbl th,.match .entrygrid .tbl td{padding:6px 5px}
+.match .entrygrid .tbl th:first-child,.match .entrygrid .tbl td:first-child{padding-left:10px}
+.entrygrid .absc{text-align:center;width:2.6em}
+.entrygrid input.g{width:3.2em}
+.match .entrygrid .tbl td:first-child{white-space:normal;min-width:6.5em}
+@media (max-width:760px){.match.card{padding:10px}.match .entrygrid .tbl th,.match .entrygrid .tbl td{padding:5px 3px;font-size:.86rem}.match .entrygrid .tbl th{font-size:.62rem;letter-spacing:.02em}
+ .match .entrygrid .tbl th:first-child,.match .entrygrid .tbl td:first-child{padding-left:6px}.entrygrid input.g{width:2.7em;padding:5px 1px}.entrygrid select{max-width:8.5em!important;font-size:.85rem;padding:6px 3px}.entrygrid .absc{width:2em}}
+@media (max-width:480px){.match .entrygrid .tbl th:nth-child(3),.match .entrygrid .tbl td:nth-child(3){display:none}
+ .match.card{padding:6px}.match .entrygrid .tbl th,.match .entrygrid .tbl td{padding:4px 2px}.match .entrygrid .tbl th:first-child,.match .entrygrid .tbl td:first-child{padding-left:4px;min-width:5em}
+ .entrygrid select{max-width:6em!important;font-size:.8rem}.entrygrid input.g{width:2.4em;font-size:.85rem;padding:4px 0}.entrygrid .absc{width:1.6em}}
 td.mv{white-space:nowrap}
 input.pname{width:100%;min-width:14rem;font-size:1rem;padding:9px 10px}
 .grid2.teamgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,660px),1fr))}
@@ -513,13 +524,13 @@ function renderEntry(S){
   const S2=entering(entryWeek,draft.games);
   const teamOpts=sel=>config.teams.map(t=>`<option value="${t.id}" ${t.id===sel?"selected":""}>${esc(t.name)}</option>`).join("");
   const side=(tid,mi,k)=>{const t=config.teams.find(x=>x.id===tid); if(!t) return "";
-    return `<div class="tbl"><table><thead><tr><th class="l">${esc(t.name)}</th><th>Avg</th><th>Hdcp</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th><th>Abs</th></tr></thead><tbody>
-    ${t.players.map(p=>{ if(isVac(p,entryWeek,draft.games)){ const V=VAC(); return `<tr class="abs"><td class="l">${config.subs.length&&canWrite?`<select data-sub="${p.id}" aria-label="Sub for the vacant spot" style="max-width:11em"><option value="" selected>Vacant</option>${config.subs.map(s=>`<option value="${s.id}">Sub: ${esc(s.name)}</option>`).join("")}</select>`:"<b>Vacant</b>"}${p.vacant?"":` <span class="pill">${esc(p.name)} starts wk ${p.startWeek}</span>`}</td><td>—</td><td>${V.hcp}</td>${[...Array(G)].map(()=>`<td>${V.score}</td>`).join("")}<td class="num-strong" id="ser_${p.id}"></td><td></td></tr>`; }
+    return `<div class="tbl"><table><thead><tr><th class="l">${esc(t.name)}</th><th class="absc">Abs</th><th>Avg</th><th>Hdcp</th>${[...Array(G)].map((_,g)=>`<th>G${g+1}</th>`).join("")}<th>Series</th></tr></thead><tbody>
+    ${t.players.map(p=>{ if(isVac(p,entryWeek,draft.games)){ const V=VAC(); return `<tr class="abs"><td class="l">${config.subs.length&&canWrite?`<select data-sub="${p.id}" aria-label="Sub for the vacant spot" style="max-width:11em"><option value="" selected>Vacant</option>${config.subs.map(s=>`<option value="${s.id}">Sub: ${esc(s.name)}</option>`).join("")}</select>`:"<b>Vacant</b>"}${p.vacant?"":` <span class="pill">${esc(p.name)} starts wk ${p.startWeek}</span>`}</td><td class="absc"></td><td>—</td><td>${V.hcp}</td>${[...Array(G)].map(()=>`<td>${V.score}</td>`).join("")}<td class="num-strong" id="ser_${p.id}"></td></tr>`; }
       const e=draft.games[p.id]||{}; const bw=(!e.abs&&e.sub&&S2[e.sub])?e.sub:p.id; const en=S2[bw];
-      return `<tr data-p="${p.id}" class="${e.abs?"abs":""}"><td class="l">${nameCell(p,e,dis)}</td><td id="av_${p.id}">${en.avg||"—"}</td><td id="hc_${p.id}">${en.avg?en.hcp:"—"}</td>
+      return `<tr data-p="${p.id}" class="${e.abs?"abs":""}"><td class="l">${nameCell(p,e,dis)}</td><td class="absc"><input type="checkbox" id="abs_${p.id}" data-abs="${p.id}" ${e.abs?"checked":""} ${dis} aria-label="${esc(p.name)} absent"></td><td id="av_${p.id}">${en.avg||"—"}</td><td id="hc_${p.id}">${en.avg?en.hcp:"—"}</td>
       ${[...Array(G)].map((_,g)=>`<td><input class="g" id="g_${p.id}_${g}" inputmode="numeric" maxlength="3" data-p="${p.id}" data-g="${g}" value="${e.abs?"":esc((e.g||[])[g]??"")}" ${e.abs?"disabled":""} ${dis} aria-label="${esc(p.name)} game ${g+1}"></td>`).join("")}
-      <td class="num-strong" id="ser_${p.id}"></td><td><input type="checkbox" id="abs_${p.id}" data-abs="${p.id}" ${e.abs?"checked":""} ${dis} aria-label="${esc(p.name)} absent"></td></tr>`;}).join("")}
-    <tr class="tot"><td class="l">Scratch + Hdcp</td><td></td><td></td>${[...Array(G)].map((_,g)=>`<td id="tt_${mi}_${k}_${g}"></td>`).join("")}<td id="tt_${mi}_${k}_s"></td><td></td></tr>
+      <td class="num-strong" id="ser_${p.id}"></td></tr>`;}).join("")}
+    <tr class="tot"><td class="l">Scratch + Hdcp</td><td class="absc"></td><td></td><td></td>${[...Array(G)].map((_,g)=>`<td id="tt_${mi}_${k}_${g}"></td>`).join("")}<td id="tt_${mi}_${k}_s"></td></tr>
     </tbody></table></div>`;};
   const v=$("#view");
   v.innerHTML=`${canWrite?"":`<div class="banner">Read-only: you can view weekly sheets but not change them.</div>`}
@@ -527,13 +538,13 @@ function renderEntry(S){
    <div class="row"><h2>Week</h2><select id="ew" aria-label="Week">${[...Array(config.weeks)].map((_,i)=>`<option value="${i+1}" ${i+1===entryWeek?"selected":""}>Week ${i+1}${weeks[i+1]?" ✓":""}</option>`).join("")}</select>
    <label class="f" style="flex-direction:row;align-items:center;gap:8px">Date <input type="date" id="edate" value="${esc(draft.date)}" ${dis}></label></div>
    <div class="row" id="saveRow"><button class="btn" id="saveWeek" ${dis}>Save week ${entryWeek}</button>${weeks[entryWeek]?`<button class="btn danger" id="clearWeek" ${dis}>Clear week</button>`:""}</div></div>
-   <p class="note">Handicaps shown are based on averages entering this week. Tick <b>Abs</b> for an absent bowler: the team gets a blind score of average − ${config.absentPenalty} each game. Vacant spots score ${VAC().score} + ${VAC().hcp} handicap = ${config.hcpBasis} each game. A bowler without 3 games yet gets an average and handicap as soon as their 3rd game is entered, and it counts for that week. Match points update as you type.</p>
+   <p class="note">Handicaps shown are based on averages entering this week. Tick <b>Abs</b> (next to the name) for an absent bowler: the team gets a blind score of average − ${config.absentPenalty} each game. Vacant spots score ${VAC().score} + ${VAC().hcp} handicap = ${config.hcpBasis} each game. A bowler without 3 games yet gets an average and handicap as soon as their 3rd game is entered, and it counts for that week. Match points update as you type.</p>
   </section>
   ${draft.matchups.map((m,mi)=>`<section class="card match"><div class="match-head">
     <div class="row"><select data-m="${mi}" data-side="a" ${dis} aria-label="Home team">${teamOpts(m.a)}</select><span class="vs">VS</span><select data-m="${mi}" data-side="b" ${dis} aria-label="Away team">${teamOpts(m.b)}</select></div>
     <label class="row small" style="gap:6px">Lanes<input data-ml="${mi}" ${dis} style="width:6em" value="${esc(m.lanes||"")}" placeholder="${esc(lanesFor(config,entryWeek,mi,null)||"—")}" aria-label="Lanes for this match"></label>
     <div id="pts_${mi}" class="row small"></div></div>
-    <div class="grid2">${side(m.a,mi,"a")}${side(m.b,mi,"b")}</div></section>`).join("")}`;
+    <div class="grid2 entrygrid">${side(m.a,mi,"a")}${side(m.b,mi,"b")}</div></section>`).join("")}`;
   updateTotals();
 }
 function nameCell(p,e,dis){
@@ -657,6 +668,16 @@ function subsCard(dis){
    <td><input id="sa_${s.id}" class="g" style="width:4.5em" inputmode="numeric" value="${s.startAvg||""}" ${dis} aria-label="Starting average"></td>
    <td>${p.games}</td><td>${p.avg||"—"}</td><td>${p.games?'<span class="muted small">has bowled</span>':`<button class="btn danger" data-rm="${s.id}" ${dis} style="padding:5px 10px">Remove</button>`}</td></tr>`;}).join("")}
   </tbody></table></div>`:`<p class="muted small">No subs yet. Add one to let them bowl for any team.</p>`}</div>`;
+}
+// games a roster bowler has actually bowled (not as absent or replaced by a sub), whatever the spot's vacant setting
+function rawGames(pid){ let n=0; for(const w in weeks){ const e=((weeks[w]||{}).games||{})[pid]; if(!e||e.abs||e.sub) continue; for(const v of (e.g||[])) if(v!=null&&v!=="") n++; } return n; }
+function vacWarn(cb,pid,n){
+  document.querySelectorAll("tr.vacwarn").forEach(r=>r.remove());
+  const tr=cb.closest("tr"), nm=($("#pn_"+pid)?.value||"This bowler").trim(), cols=tr.children.length;
+  const row=document.createElement("tr"); row.className="vacwarn";
+  row.innerHTML=`<td colspan="${cols}" style="white-space:normal;text-align:left"><div class="banner" role="alert"><b>${esc(nm)} has ${n} game${n===1?"":"s"} this season.</b> Marking this spot Vacant hides all of their scores, average and high scores, and the team gets vacant scores for every week instead. If they just missed a week, use <b>Abs</b> on Enter Scores.
+    <div class="row" style="margin-top:8px"><button class="btn ghost" data-vacno="1">Keep ${esc(nm)}</button><button class="btn danger" data-vacyes="${pid}">Mark vacant anyway</button></div></div></td>`;
+  tr.after(row); row.querySelector("[data-vacno]").focus();
 }
 function collectTeams(){
   const c=JSON.parse(JSON.stringify(config));
@@ -1429,7 +1450,9 @@ document.addEventListener("change",e=>{
   if(t.id==="ew"){ entryWeek=+t.value; draft=null; render(); }
   else if(t.id==="hw"){ highsWeek=+t.value; render(); }
   else if(t.id==="resw"){ resultsWeek=+t.value; render(); }
-  else if(t.id&&t.id.startsWith("pv_")){ const sw=$("#ps_"+t.id.slice(3)); if(sw){ sw.disabled=t.checked; if(t.checked) sw.value=""; else if(!sw.value){ const S=compute(); const nx=(S.weeksBowled[S.weeksBowled.length-1]||0)+1; if(nx>1) sw.value=nx; } } }
+  else if(t.id&&t.id.startsWith("pv_")){ const pid=t.id.slice(3), n=rawGames(pid);
+    if(t.checked&&n>0&&!t.dataset.ok){ t.checked=false; vacWarn(t,pid,n); return; }
+    delete t.dataset.ok; const sw=$("#ps_"+pid); if(sw){ sw.disabled=t.checked; if(t.checked) sw.value=""; else if(!sw.value&&n===0){ const S=compute(); const nx=(S.weeksBowled[S.weeksBowled.length-1]||0)+1; if(nx>1) sw.value=nx; } } }
   else if(t.id==="rw"){ recapWeek=+t.value; render(); }
   else if(t.id==="restoreFile"&&t.files?.[0]){
     t.files[0].text().then(txt=>{ let b; try{ b=JSON.parse(txt); }catch(_){ b=null; }
@@ -1468,6 +1491,8 @@ document.addEventListener("click",async e=>{
   else if(t.dataset.rep){ reportView=t.dataset.rep; render(); }
   else if(t.id==="editTeams"){ teamsEdit=true; render(); }
   else if(t.id==="doneTeams"){ teamsEdit=false; render(); }
+  else if(t.dataset.vacyes){ const cb=$("#pv_"+t.dataset.vacyes); t.closest("tr").remove(); if(cb){ cb.dataset.ok="1"; cb.checked=true; cb.dispatchEvent(new Event("change",{bubbles:true})); } }
+  else if(t.dataset.vacno){ t.closest("tr").remove(); }
   else if(t.id==="saveTeams"){ await saveConfig(collectTeams(),"Teams saved."); }
   else if(t.id==="addSub"){ const c=collectTeams(); c.subs.push({id:"s"+Date.now().toString(36),name:`Sub ${c.subs.length+1}`,startAvg:0}); await saveConfig(c,"Sub added. Rename them below."); }
   else if(t.dataset.mv){ const [tid,j,d]=t.dataset.mv.split("|"); const c=collectTeams(); const ps=c.teams.find(x=>x.id===tid).players; const i=+j, k=i+Number(d);
